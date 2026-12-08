@@ -1,0 +1,17 @@
+@"
+# Secrets and environment files
+.env
+.env.*
+**/.env
+**/.env.*
+*.env.txt
+**/*.env.txt
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build files
+dist/
+build/
+"@ | Out-File -FilePath ".gitignore" -Encoding utf8

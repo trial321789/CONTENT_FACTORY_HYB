@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Motion Factory - Production Base</title>
+</head>
+<body>
+
+<div id="app">
+
+    <header id="topbar">
+        <div class="brand">
+            <strong>HYBRID FACTORY</strong>
+            <span>PRODUCTION BASE V1</span>
+        </div>
+
+        <div class="top-actions">
+            <button id="new-scene">New Scene</button>
+            <button id="export-video" class="primary">Export Video</button>
+        </div>
+    </header>
+
+    <main id="workspace">
+
+        <aside id="left-panel">
+
+            <h3>ASSETS & OBJECTS</h3>
+
+            <button id="add-sphere">+ 3D Object</button>
+            <button id="add-stack">+ Demo Sprite Stack</button>
+            <button id="upload-slices">+ Import PNG Slices</button>
+            <input id="slice-input" type="file" accept="image/png" multiple hidden>
+
+            <div class="panel-divider"></div>
+
+            <h3>SCENE HIERARCHY</h3>
+            <div id="object-list"></div>
+
+            <div class="panel-divider"></div>
+
+            <h3>OBJECT PROPERTIES</h3>
+            <div id="selected-name">No selection</div>
+
+            <label>Scale <span id="scale-value">1.00</span></label>
+            <input id="scale-control" type="range" min="0.2" max="3" step="0.05" value="1">
+
+            <label>Stack spacing <span id="spacing-value">0.04</span></label>
+            <input id="spacing-control" type="range" min="0.005" max="0.15" step="0.005" value="0.04">
+
+            <button id="delete-object" class="danger">Delete Selected</button>
+
+        </aside>
+
+        <section id="center-panel">
+
+            <div id="preview-toolbar">
+                <span>SCENE PREVIEW</span>
+                <span id="engine-status">INITIALIZING...</span>
+            </div>
+
+            <div id="preview">
+
+                <div id="three-layer"></div>
+                <div id="pixi-layer"></div>
+
+                <div id="preview-title">
+                    <h1 id="title-text">YOUR STORY</h1>
+                    <p id="subtitle-text">A HYBRID MOTION GRAPHICS PRODUCTION</p>
+                </div>
+
+            </div>
+
+            <div id="transport">
+
+                <button id="play-button">PLAY</button>
+                <button id="pause-button">PAUSE</button>
+                <button id="reset-button">RESET</button>
+
+                <div id="time-display">00:00 / 00:30</div>
+
+            </div>
+
+            <div id="timeline-area">
+
+                <div class="timeline-heading">
+                    <strong>MASTER TIMELINE</strong>
+                    <span>30 SECONDS</span>
+                </div>
+
+                <input
+                    id="timeline-control"
+                    type="range"
+                    min="0"
+                    max="30"
+                    step="0.1"
+                    value="0"
+                >
+
+                <div id="timeline-track">
+                    <div class="timeline-track-label">MASTER SCENE</div>
+                    <div class="timeline-bar"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <aside id="right-panel">
+
+            <h3>PROJECT SETTINGS</h3>
+
+            <label>Video width</label>
+            <input type="number" id="video-width" value="720">
+
+            <label>Video height</label>
+            <input type="number" id="video-height" value="1280">
+
+            <label>Frame rate</label>
+            <select id="video-fps">
+                <option value="24">24 FPS</option>
+                <option value="30" selected>30 FPS</option>
+            </select>
+
+            <label>Duration (seconds)</label>
+            <input type="number" id="video-duration" value="30" min="1" max="120">
+
+            <div class="panel-divider"></div>
+
+            <h3>VIDEO EXPORT</h3>
+
+            <div id="export-status">Ready to export</div>
+
+            <button id="stop-export" class="danger" disabled>
+                Stop Recording
+            </button>
+
+            <div class="panel-divider"></div>
+
+            <h3>PROJECT INFORMATION</h3>
+
+            <div id="project-info">
+                Objects: 0<br>
+                Renderer: Three.js<br>
+                Effects: PixiJS
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer id="footer">
+        <span>HYBRID MOTION FACTORY</span>
+        <span>LOCAL PRODUCTION ENVIRONMENT</span>
+    </footer>
+
+</div>
+
+<script type="module" src="/src/main.js"></script>
+
+</body>
+</html>

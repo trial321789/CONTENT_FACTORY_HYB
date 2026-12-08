@@ -1,0 +1,20 @@
+
+{
+  "patch_name": "Example Patch",
+  "version": 1,
+  "instructions": "Describe what this patch changes.",
+  "safety": {
+    "all_matches_must_be_exactly_one": true,
+    "validate_all_before_writing": true,
+    "create_backup_before_writing": true,
+    "rollback_if_write_fails": true
+  },
+  "patches": [
+    {
+      "file": "controller/example.js",
+      "label": "Example replacement",
+      "find": "OLD_CODE_HERE",
+      "replace": "NEW_CODE_HERE"
+    }
+  ]
+}

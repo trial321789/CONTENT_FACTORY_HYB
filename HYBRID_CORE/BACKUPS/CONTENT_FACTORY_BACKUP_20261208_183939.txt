@@ -1,0 +1,3635 @@
+===========================================================================
+CONTENT FACTORY - COMPLETE SOURCE BACKUP
+===========================================================================
+Backup Date : 2026-12-08 18:39:40.262854
+Project     : C:\Users\ADMINSERVER\Documents\AUTOMATION\PRODUCTION HUB\MOTION GRAPHICS\CONTENT_FACTORY2\HYBRID_CORE
+Total Files : 11
+===========================================================================
+
+
+===========================================================================
+FILE 1: index.html
+===========================================================================
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Motion Factory - Production Base</title>
+</head>
+<body>
+
+<div id="app">
+
+    <header id="topbar">
+        <div class="brand">
+            <strong>HYBRID FACTORY</strong>
+            <span>PRODUCTION BASE V1</span>
+        </div>
+
+        <div class="top-actions">
+            <button id="new-scene">New Scene</button>
+            <button id="export-video" class="primary">Export Video</button>
+        </div>
+    </header>
+
+    <main id="workspace">
+
+        <aside id="left-panel">
+
+            <h3>ASSETS & OBJECTS</h3>
+
+            <button id="add-sphere">+ 3D Object</button>
+            <button id="add-stack">+ Demo Sprite Stack</button>
+            <button id="upload-slices">+ Import PNG Slices</button>
+            <input id="slice-input" type="file" accept="image/png" multiple hidden>
+
+            <div class="panel-divider"></div>
+
+            <h3>SCENE HIERARCHY</h3>
+            <div id="object-list"></div>
+
+            <div class="panel-divider"></div>
+
+            <h3>OBJECT PROPERTIES</h3>
+            <div id="selected-name">No selection</div>
+
+            <label>Scale <span id="scale-value">1.00</span></label>
+            <input id="scale-control" type="range" min="0.2" max="3" step="0.05" value="1">
+
+            <label>Stack spacing <span id="spacing-value">0.04</span></label>
+            <input id="spacing-control" type="range" min="0.005" max="0.15" step="0.005" value="0.04">
+
+            <button id="delete-object" class="danger">Delete Selected</button>
+
+        </aside>
+
+        <section id="center-panel">
+
+            <div id="preview-toolbar">
+                <span>SCENE PREVIEW</span>
+                <span id="engine-status">INITIALIZING...</span>
+            </div>
+
+            <div id="preview">
+
+                <div id="three-layer"></div>
+                <div id="pixi-layer"></div>
+
+                <div id="preview-title">
+                    <h1 id="title-text">YOUR STORY</h1>
+                    <p id="subtitle-text">A HYBRID MOTION GRAPHICS PRODUCTION</p>
+                </div>
+
+            </div>
+
+            <div id="transport">
+
+                <button id="play-button">PLAY</button>
+                <button id="pause-button">PAUSE</button>
+                <button id="reset-button">RESET</button>
+
+                <div id="time-display">00:00 / 00:30</div>
+
+            </div>
+
+            <div id="timeline-area">
+
+                <div class="timeline-heading">
+                    <strong>MASTER TIMELINE</strong>
+                    <span>30 SECONDS</span>
+                </div>
+
+                <input
+                    id="timeline-control"
+                    type="range"
+                    min="0"
+                    max="30"
+                    step="0.1"
+                    value="0"
+                >
+
+                <div id="timeline-track">
+                    <div class="timeline-track-label">MASTER SCENE</div>
+                    <div class="timeline-bar"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <aside id="right-panel">
+
+            <h3>PROJECT SETTINGS</h3>
+
+            <label>Video width</label>
+            <input type="number" id="video-width" value="720">
+
+            <label>Video height</label>
+            <input type="number" id="video-height" value="1280">
+
+            <label>Frame rate</label>
+            <select id="video-fps">
+                <option value="24">24 FPS</option>
+                <option value="30" selected>30 FPS</option>
+            </select>
+
+            <label>Duration (seconds)</label>
+            <input type="number" id="video-duration" value="30" min="1" max="120">
+
+            <div class="panel-divider"></div>
+
+            <h3>VIDEO EXPORT</h3>
+
+            <div id="export-status">Ready to export</div>
+
+            <button id="stop-export" class="danger" disabled>
+                Stop Recording
+            </button>
+
+            <div class="panel-divider"></div>
+
+            <h3>PROJECT INFORMATION</h3>
+
+            <div id="project-info">
+                Objects: 0<br>
+                Renderer: Three.js<br>
+                Effects: PixiJS
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer id="footer">
+        <span>HYBRID MOTION FACTORY</span>
+        <span>LOCAL PRODUCTION ENVIRONMENT</span>
+    </footer>
+
+</div>
+
+<script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
+
+
+
+===========================================================================
+FILE 2: package-lock.json
+===========================================================================
+
+{
+  "name": "hybrid-motion-factory",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "hybrid-motion-factory",
+      "version": "1.0.0",
+      "dependencies": {
+        "gsap": "^3.14.0",
+        "pixi.js": "^8.14.0",
+        "three": "^0.182.0"
+      },
+      "devDependencies": {
+        "vite": "^7.2.0"
+      }
+    },
+    "node_modules/@esbuild/aix-ppc64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/aix-ppc64/-/aix-ppc64-0.28.2.tgz",
+      "integrity": "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==",
+      "cpu": [
+        "ppc64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "aix"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/android-arm": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.28.2.tgz",
+      "integrity": "sha512-kXXoiPVVGQcnIYGOeaovwOURpniDBpSq4A03qkQ+BMQqtGG6HYap3xne9C1O1yo4TR3qxlCX5IqqmX6fFo2Lqg==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/android-arm64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.28.2.tgz",
+      "integrity": "sha512-5YfKeeI8qWfBZIX+u2xZC3Zlb3Os/gLS2sbEKM+I4ZOcsWmHS2WLysCcQZDAFRslDUU5Oiq44gf6PYN1vGwG5A==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/android-x64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.28.2.tgz",
+      "integrity": "sha512-O387ite7SzUyCcy3JQX4P4bLtEA7bLLkx+esve5JHnyYfNTxcVpXZo9jhdB0lTKN44gztELTdU7nS8Nr16Fs1Q==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/darwin-arm64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.2.tgz",
+      "integrity": "sha512-n4KqkOQrraxHJcgjM1RvwbigfQKIKJVpM7xp+KsxiyUSrRdIXnt73VhrPAx0fV44hgfmIVKjxMN9J1t5jySVkw==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/darwin-x64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.28.2.tgz",
+      "integrity": "sha512-uq6suIWYP37qzGddBKPw5QEQPi6HiLGsO7UmkpfyaYNQ3D+rN6w6WfwH+nuqcGXWvawGwxOEroO4YGnFh95azw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/freebsd-arm64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.28.2.tgz",
+      "integrity": "sha512-n+I0BTSRIoy+d6RPKnEVwql5UwBJolytvY4mAOIEJorKlqgPII8ix6slVVrfZ5Tnj7glIZvloylbB/EJPMWEXw==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/freebsd-x64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.28.2.tgz",
+      "integrity": "sha512-78XJTJkvPs0kz2w61301PJjXl4g7q3JqiYMZ/M/yVI73EHBrCRTgkhu9oqG7vPqq+a/yadEW8aD+agKlk5xrmg==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-arm": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.28.2.tgz",
+      "integrity": "sha512-XlDnu2q5yoqems+xay6wSAcg9DDD7K9RLKZEBOMZm3ckNpJBvOX20tSfby8KfrrhINDyv9V2YVZKY/SpoGJI8w==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-arm64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.28.2.tgz",
+      "integrity": "sha512-pW4AC0P3it8c7do9MVM4p51FzHzdM/TZrerurgRcHJ2WTa1VQ1CIq18xncfpBJw4ojkiZZrKW2yIBWBP92j6Ug==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-ia32": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.28.2.tgz",
+      "integrity": "sha512-CYbnj78HsIeA+DhgUKgFCfvNsTHFhMMrinUrMZpDXJXKN8T3XViTZ/+wtHeVxEWY8ewSzTFN+nRmSwO2tZaLUQ==",
+      "cpu": [
+        "ia32"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-loong64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.28.2.tgz",
+      "integrity": "sha512-buwkd8nsph4R+ajRvw0qM5Hja/TXQow3ptzWO2EbG/cqcIkHloRrdlBtQlshyYGTNFvfkfJ5tpPLVkY4DtsPfQ==",
+      "cpu": [
+        "loong64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-mips64el": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.28.2.tgz",
+      "integrity": "sha512-ZVykbDyk7519VwiNb9Lcj9m8XM6v5V9uKPvrEMkkEedVewf+0itkhahp4HDpgERXhwLRpWFypsGbG/J8s0QjJA==",
+      "cpu": [
+        "mips64el"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-ppc64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.28.2.tgz",
+      "integrity": "sha512-CAXl+Dtd9UUuJd8pKKdwh6MLm3MUMiqMPmhZ3tTSXPqfyQ3vDl6R5hZdZ/kYojK4ofXtdfSv1tFq8XzWx3heNQ==",
+      "cpu": [
+        "ppc64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-riscv64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.28.2.tgz",
+      "integrity": "sha512-GeXCej4IQtU1B+QlDV8W/RRvbzI3O/Stss+/bCXv4lZls5WGRtu2a+3JkA3i4qIUlMXpcHebWpF8AkJhATowuA==",
+      "cpu": [
+        "riscv64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-s390x": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.28.2.tgz",
+      "integrity": "sha512-3H1weTYZPxt/WOhByszQZybS9w5lKzUn1FDMsgEChbHWQwHYQQRfBxgCcZvPhjHfKyJjIievvMmEUawJrdY9Dg==",
+      "cpu": [
+        "s390x"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/linux-x64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.2.tgz",
+      "integrity": "sha512-4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/netbsd-arm64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/netbsd-arm64/-/netbsd-arm64-0.28.2.tgz",
+      "integrity": "sha512-sSATRjPeDBg3pdgHoQfoYBob11Kk1FGa9lui5RIHZCoCkJa9QKlvl3/vKz2usCmYYjs7ymJR/2Nnsqe+Hjt5nw==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "netbsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/netbsd-x64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.28.2.tgz",
+      "integrity": "sha512-lqnzCV+mM0gIADaKihiCg6ifgfU2L3h5E33rNQBN1Y4MaVGnzryzmvvf7UHxprpQdE8hpqLolJ9Rl+SkIRDpyw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "netbsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/openbsd-arm64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/openbsd-arm64/-/openbsd-arm64-0.28.2.tgz",
+      "integrity": "sha512-AL2qJILH7lNjrDmCQDvdxMfAUIv8KMNZOvrwAQ8i8//ntL9FflhOyMJ8OZSMBb8/AWXe3/5v5S20y3zCoZWKoQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openbsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/openbsd-x64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.28.2.tgz",
+      "integrity": "sha512-QtiuPytchRyC4rwUKhexJdQKvDuZ6hWloi3igqPQNUJCS1/v9EiO3UTOXR6A3FoMo4fnAKbWJdqaIwhOzh8qEw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openbsd"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/openharmony-arm64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/openharmony-arm64/-/openharmony-arm64-0.28.2.tgz",
+      "integrity": "sha512-WkhYDmpTjLvGlScA1rwjRUmhl4k8oXR3cIbtqWmELgU/dFeHHlEllxDvdWcNJV9rbzCexB5vz8gtNewWLgCT7Q==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openharmony"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/sunos-x64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.28.2.tgz",
+      "integrity": "sha512-GPMSkTOtMnv2U2F8gxe4Io6qmVs+YKyp832Etqqxr0hFngmXQ3rzwytelm3GIn7T4VviRUlf3sOgBOiTdvaf7g==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "sunos"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/win32-arm64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.28.2.tgz",
+      "integrity": "sha512-PIhhEkE9uPBleRBrQEJpUn7MBnibZzbGzYWPmY3x+YoVg/95zbjB4CxPPOQ8l5tYYM4mMaCthF8/1DIfBQQyWQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/win32-ia32": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.28.2.tgz",
+      "integrity": "sha512-YmJbfTlvU7Sdn9BB+4PRES4oB6pxgS37MAONj+hBr/cpXS1aBPKXxNnDbu+QCWPj0o9dgyxeq79g6c5P8KeuYA==",
+      "cpu": [
+        "ia32"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@esbuild/win32-x64": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz",
+      "integrity": "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@rollup/rollup-android-arm-eabi": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.70.0.tgz",
+      "integrity": "sha512-GvblXKeO/rBZ4swnV598HlKjmdAx2W7GRP2qhl6I2gRrezdhbeSRsqBeIKuJt73QeuJ/JiHvvlJyRxs8GKlQyg==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ]
+    },
+    "node_modules/@rollup/rollup-android-arm64": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-arm64/-/rollup-android-arm64-4.70.0.tgz",
+      "integrity": "sha512-OGzaTNjnsR28QV4JAd6cD0ZYGAd9GZ2GZ0HhrVaFjessBfC9nOSE+50pw3eHDL7+wYNrw7hlx5uAuQQakRPSzg==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ]
+    },
+    "node_modules/@rollup/rollup-android-x64": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-x64/-/rollup-android-x64-4.70.0.tgz",
+      "integrity": "sha512-IJVRwPMkfyV3FNJb0jTviIj1sZA0HNdiTbJ6I/g14vz6k614LveYqa2w/4DYEm7uBxhjNcHRc3eahUAkj2EiHA==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "android"
+      ]
+    },
+    "node_modules/@rollup/rollup-darwin-arm64": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.70.0.tgz",
+      "integrity": "sha512-/8jE9aOrnKICUKETafMILaZAlwUVCrBzjpBQdyAnvc8iqq+u/OEtb4MAOImvbWX6d8sa+DZmXcvCKFdaJC2Fww==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ]
+    },
+    "node_modules/@rollup/rollup-darwin-x64": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.70.0.tgz",
+      "integrity": "sha512-CIUX1dOnK95f44E1SIpRyrFZd7vq+SginvYn9WeO5Z9GcbQpoo3WHhuX4B/a5FxEhNhj9p+b248rAK7S8evgHg==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ]
+    },
+    "node_modules/@rollup/rollup-freebsd-arm64": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-freebsd-arm64/-/rollup-freebsd-arm64-4.70.0.tgz",
+      "integrity": "sha512-DjzhXcE2UWhJzPIwA+mBhP/Xsj90TDbftn68bwgcFKk6XIpReE32KiEAq+PtjhLp0+E5OL5xe7e9Ildg6DaCxA==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ]
+    },
+    "node_modules/@rollup/rollup-freebsd-x64": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-freebsd-x64/-/rollup-freebsd-x64-4.70.0.tgz",
+      "integrity": "sha512-CKyJSIxSvQnFvJy0R82iWc33FHG6TfwAa5Gi8Znk6cVaLE3v5jKlzGRPPWEGfShyp+Jn5ztw4DR3FcAePoYylw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "freebsd"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-arm-gnueabihf": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm-gnueabihf/-/rollup-linux-arm-gnueabihf-4.70.0.tgz",
+      "integrity": "sha512-eRHSoz8n/o8XFOjVj2J7iocmAyj/6piOQwNFUvW+UAjwuMCMr5378gHZAU/2lm97mpKI6XREWnq2XxVtgTar6Q==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-arm-musleabihf": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm-musleabihf/-/rollup-linux-arm-musleabihf-4.70.0.tgz",
+      "integrity": "sha512-xAbyPO03iumrEhMOvGxgEEEIaWGcQ3PS4Oc2p6SBckDKQWlXCT5ElMifXFKExMRYwVGhwtqahwBSsNY8XZOypQ==",
+      "cpu": [
+        "arm"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-arm64-gnu": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.70.0.tgz",
+      "integrity": "sha512-eecyn7hwXu/hQsePwnPXxg5MZ0hnqUsyWJM5gRlf/V785jFRKMQf8s5CFXX+wwg3RscHPrEZEJzTP0/HoPUmQQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-arm64-musl": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-musl/-/rollup-linux-arm64-musl-4.70.0.tgz",
+      "integrity": "sha512-jWJ/ikxf8dAUup1/oO4fLRt8woG60mPskzXXpksDdasvew4Xv4Rm0naq4GgEfnTkxBwzZytlCCTctBPgmDxXRg==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-loong64-gnu": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-gnu/-/rollup-linux-loong64-gnu-4.70.0.tgz",
+      "integrity": "sha512-MBGd3FcNFDGNrmTKZO+0X0Yxh8bcTUhnJ7J9unZnWjaoaK33q44tHcGvs8xfvz3IzBXQqCd5+R/GnsQZFSbhIw==",
+      "cpu": [
+        "loong64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-loong64-musl": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-musl/-/rollup-linux-loong64-musl-4.70.0.tgz",
+      "integrity": "sha512-/zyplj03tx4fz2zye0Kmw9KZDxq10+FvKPlP569atCsuZNIK5/bIPykMrM9uloKUn7p3dyN1uuS9ueKCDWEIIA==",
+      "cpu": [
+        "loong64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-ppc64-gnu": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-gnu/-/rollup-linux-ppc64-gnu-4.70.0.tgz",
+      "integrity": "sha512-3ECWsI+zNZaykmQfTJwd2ZbcWIFAPTtmts3c7s5+hqczNPWNXHtKSF2TCTFE9sORLNlxBbeSeRIBbnfhwnHBJg==",
+      "cpu": [
+        "ppc64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-ppc64-musl": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-musl/-/rollup-linux-ppc64-musl-4.70.0.tgz",
+      "integrity": "sha512-NY+SkpO1Pzyp78DFLoYie/IyuLlCBF9aQfY2rJ07ldPnKwUZKpgq8zDWc+XyPr+PIisH+ba9alDyrnRdp8tx4g==",
+      "cpu": [
+        "ppc64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-riscv64-gnu": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-gnu/-/rollup-linux-riscv64-gnu-4.70.0.tgz",
+      "integrity": "sha512-ytPIUbObMZhb2SfWDe0zHw21UeGDQZKmcwi8/VjkSlMC1ZfGAcFbF+J6NuwzbA1iSlrzphqtoFxjvwQju8evNA==",
+      "cpu": [
+        "riscv64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-riscv64-musl": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-4.70.0.tgz",
+      "integrity": "sha512-8ZXI9CgOdpxWTyyMeOvcvS0tgu8fogay/5k3lKsBCKrdjpTNux233h9pqCBms29j69ymuqMa++W/Ev+QZpxWtA==",
+      "cpu": [
+        "riscv64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-s390x-gnu": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-s390x-gnu/-/rollup-linux-s390x-gnu-4.70.0.tgz",
+      "integrity": "sha512-zNXbjDyPVtiM+OhLZnBEw461kAGzO8CsxZZFtA3R3jNRcS2h7mRicnyk55q7opfmc4PtoRlx6sVXdgdmQvFVjQ==",
+      "cpu": [
+        "s390x"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-x64-gnu": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.70.0.tgz",
+      "integrity": "sha512-HtW1O4zOk0cxfRk4U2WLz1D3K7xYkSFj5uNo3ggK1yCS8qt08q5lQxSwkJifS8QF1TmbkikaY3ScoMt4vITWeg==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "libc": [
+        "glibc"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-linux-x64-musl": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-4.70.0.tgz",
+      "integrity": "sha512-9aB6Dkqnb8mwfPYMyBANIa7ZKycq5OoiPHNLupITZjGjUSq4MbmoyzHlI6wHGlqkEkMD28X0UAaK6eluS4Lgpg==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "libc": [
+        "musl"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ]
+    },
+    "node_modules/@rollup/rollup-openbsd-x64": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-4.70.0.tgz",
+      "integrity": "sha512-f/xN0d7KOwybHd+LJ7lABmQJj8K3TMYe84abAtFedKU4zEf4YKtTfmvoXoBdj0mUJNg8B4WAz5XFwHTMYxiP0Q==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openbsd"
+      ]
+    },
+    "node_modules/@rollup/rollup-openharmony-arm64": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-4.70.0.tgz",
+      "integrity": "sha512-74mlWwqMAGL81DC4LpJXt4SEpl0HifPrc73Y/b20j6/c6bBtWTTYhQpFOWHblMdHltatRa6SybkngA9zTVg2wA==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "openharmony"
+      ]
+    },
+    "node_modules/@rollup/rollup-win32-arm64-msvc": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-arm64-msvc/-/rollup-win32-arm64-msvc-4.70.0.tgz",
+      "integrity": "sha512-WkPg4vzUws5LV+o9jOHwAxNgHvUlER87LLzjJTIs1cjDMedNLDr7t10SK3FzY6c+MkV9EttBlPNas1CFiDPF7Q==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ]
+    },
+    "node_modules/@rollup/rollup-win32-ia32-msvc": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-ia32-msvc/-/rollup-win32-ia32-msvc-4.70.0.tgz",
+      "integrity": "sha512-I7a1WS11NSEY0L18756+ZvMzLJqVwTJ8SLuaA/eUWKk0teoRMFsLeuSy8oQVuX8AwMUMGNwojf2dGpQnCRyByw==",
+      "cpu": [
+        "ia32"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ]
+    },
+    "node_modules/@rollup/rollup-win32-x64-gnu": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.70.0.tgz",
+      "integrity": "sha512-oKaMayyw9uPCMepkkX86Czsi6vIIxcR97LaHbquMj/ZyofuIzZh9775SKrZ2qlOv1GaWn26xVMjY6UTDaNRWyw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ]
+    },
+    "node_modules/@rollup/rollup-win32-x64-msvc": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.70.0.tgz",
+      "integrity": "sha512-ejNOwS5znjb+RDwxFUs5TEbegNKJKdjOIshIdfkrOwCFnbkANohWViT/7b3FNNimvaW13eevzrzFZrmBJ2IPIg==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ]
+    },
+    "node_modules/@types/earcut": {
+      "version": "3.0.0",
+      "resolved": "https://registry.npmjs.org/@types/earcut/-/earcut-3.0.0.tgz",
+      "integrity": "sha512-k/9fOUGO39yd2sCjrbAJvGDEQvRwRnQIZlBz43roGwUZo5SHAmyVvSFyaVVZkicRVCaDXPKlbxrUcBuJoSWunQ==",
+      "license": "MIT"
+    },
+    "node_modules/@types/estree": {
+      "version": "1.0.11",
+      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+      "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==",
+      "dev": true,
+      "license": "MIT"
+    },
+    "node_modules/@webgpu/types": {
+      "version": "0.1.74",
+      "resolved": "https://registry.npmjs.org/@webgpu/types/-/types-0.1.74.tgz",
+      "integrity": "sha512-lgiI4hbuLcI9unnm2cL/tvCaQU45dp0xcLWJh5uB/9MBGvIA4F8XIk7nSiBeg+K4xWGYwgZKn80LmERI5CxoTA==",
+      "license": "BSD-3-Clause"
+    },
+    "node_modules/@xmldom/xmldom": {
+      "version": "0.8.15",
+      "resolved": "https://registry.npmjs.org/@xmldom/xmldom/-/xmldom-0.8.15.tgz",
+      "integrity": "sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=10.0.0"
+      }
+    },
+    "node_modules/colord": {
+      "version": "2.14.1",
+      "resolved": "https://registry.npmjs.org/colord/-/colord-2.14.1.tgz",
+      "integrity": "sha512-oAnRdUZtIoONz9y5JZEM/Ogg4m/eYIvpCvzFZIFOPfraLqVYTmevf61yeIhcLq/9EXztGOwF4O36pCu143BqGw==",
+      "license": "MIT"
+    },
+    "node_modules/earcut": {
+      "version": "3.2.4",
+      "resolved": "https://registry.npmjs.org/earcut/-/earcut-3.2.4.tgz",
+      "integrity": "sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg==",
+      "license": "ISC"
+    },
+    "node_modules/esbuild": {
+      "version": "0.28.2",
+      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+      "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==",
+      "dev": true,
+      "hasInstallScript": true,
+      "license": "MIT",
+      "bin": {
+        "esbuild": "bin/esbuild"
+      },
+      "engines": {
+        "node": ">=18"
+      },
+      "optionalDependencies": {
+        "@esbuild/aix-ppc64": "0.28.2",
+        "@esbuild/android-arm": "0.28.2",
+        "@esbuild/android-arm64": "0.28.2",
+        "@esbuild/android-x64": "0.28.2",
+        "@esbuild/darwin-arm64": "0.28.2",
+        "@esbuild/darwin-x64": "0.28.2",
+        "@esbuild/freebsd-arm64": "0.28.2",
+        "@esbuild/freebsd-x64": "0.28.2",
+        "@esbuild/linux-arm": "0.28.2",
+        "@esbuild/linux-arm64": "0.28.2",
+        "@esbuild/linux-ia32": "0.28.2",
+        "@esbuild/linux-loong64": "0.28.2",
+        "@esbuild/linux-mips64el": "0.28.2",
+        "@esbuild/linux-ppc64": "0.28.2",
+        "@esbuild/linux-riscv64": "0.28.2",
+        "@esbuild/linux-s390x": "0.28.2",
+        "@esbuild/linux-x64": "0.28.2",
+        "@esbuild/netbsd-arm64": "0.28.2",
+        "@esbuild/netbsd-x64": "0.28.2",
+        "@esbuild/openbsd-arm64": "0.28.2",
+        "@esbuild/openbsd-x64": "0.28.2",
+        "@esbuild/openharmony-arm64": "0.28.2",
+        "@esbuild/sunos-x64": "0.28.2",
+        "@esbuild/win32-arm64": "0.28.2",
+        "@esbuild/win32-ia32": "0.28.2",
+        "@esbuild/win32-x64": "0.28.2"
+      }
+    },
+    "node_modules/eventemitter3": {
+      "version": "5.0.4",
+      "resolved": "https://registry.npmjs.org/eventemitter3/-/eventemitter3-5.0.4.tgz",
+      "integrity": "sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==",
+      "license": "MIT"
+    },
+    "node_modules/fdir": {
+      "version": "6.5.0",
+      "resolved": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+      "integrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==",
+      "dev": true,
+      "license": "MIT",
+      "engines": {
+        "node": ">=12.0.0"
+      },
+      "peerDependencies": {
+        "picomatch": "^3 || ^4"
+      },
+      "peerDependenciesMeta": {
+        "picomatch": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/fsevents": {
+      "version": "2.3.3",
+      "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
+      "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
+      "dev": true,
+      "hasInstallScript": true,
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": "^8.16.0 || ^10.6.0 || >=11.0.0"
+      }
+    },
+    "node_modules/gifuct-js": {
+      "version": "2.1.2",
+      "resolved": "https://registry.npmjs.org/gifuct-js/-/gifuct-js-2.1.2.tgz",
+      "integrity": "sha512-rI2asw77u0mGgwhV3qA+OEgYqaDn5UNqgs+Bx0FGwSpuqfYn+Ir6RQY5ENNQ8SbIiG/m5gVa7CD5RriO4f4Lsg==",
+      "license": "MIT",
+      "dependencies": {
+        "js-binary-schema-parser": "^2.0.3"
+      }
+    },
+    "node_modules/gsap": {
+      "version": "3.15.1",
+      "resolved": "https://registry.npmjs.org/gsap/-/gsap-3.15.1.tgz",
+      "integrity": "sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg==",
+      "license": "Standard 'no charge' license: https://gsap.com/standard-license."
+    },
+    "node_modules/ismobilejs": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/ismobilejs/-/ismobilejs-1.1.1.tgz",
+      "integrity": "sha512-VaFW53yt8QO61k2WJui0dHf4SlL8lxBofUuUmwBo0ljPk0Drz2TiuDW4jo3wDcv41qy/SxrJ+VAzJ/qYqsmzRw==",
+      "license": "MIT"
+    },
+    "node_modules/js-binary-schema-parser": {
+      "version": "2.0.3",
+      "resolved": "https://registry.npmjs.org/js-binary-schema-parser/-/js-binary-schema-parser-2.0.3.tgz",
+      "integrity": "sha512-xezGJmOb4lk/M1ZZLTR/jaBHQ4gG/lqQnJqdIv4721DMggsa1bDVlHXNeHYogaIEHD9vCRv0fcL4hMA+Coarkg==",
+      "license": "MIT"
+    },
+    "node_modules/nanoid": {
+      "version": "3.3.20",
+      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz",
+      "integrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==",
+      "dev": true,
+      "funding": [
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/ai"
+        }
+      ],
+      "license": "MIT",
+      "bin": {
+        "nanoid": "bin/nanoid.cjs"
+      },
+      "engines": {
+        "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
+      }
+    },
+    "node_modules/parse-svg-path": {
+      "version": "0.2.0",
+      "resolved": "https://registry.npmjs.org/parse-svg-path/-/parse-svg-path-0.2.0.tgz",
+      "integrity": "sha512-Tf7FFIrguPKQwzD4pWnYkR2VOv3raoHeKED80Bm+BYHI3KxC8KsgsGC5+fSMzAGDA6UEk4bHvmi+RsjmL3khpg==",
+      "license": "MIT"
+    },
+    "node_modules/picocolors": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+      "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+      "dev": true,
+      "license": "ISC"
+    },
+    "node_modules/picomatch": {
+      "version": "4.0.7",
+      "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+      "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
+      "dev": true,
+      "license": "MIT",
+      "engines": {
+        "node": ">=12"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/jonschlinkert"
+      }
+    },
+    "node_modules/pixi.js": {
+      "version": "8.23.0",
+      "resolved": "https://registry.npmjs.org/pixi.js/-/pixi.js-8.23.0.tgz",
+      "integrity": "sha512-RkWSwo+mAR0d7MKnJ20IjKkWGPdFh1C0adBRYYLa+SGdxTfbrr6RnQyZZRwjBaG/bDAIQqgBcTBbiNsN6iKFVQ==",
+      "license": "MIT",
+      "workspaces": [
+        "examples",
+        "playground"
+      ],
+      "dependencies": {
+        "@types/earcut": "^3.0.0",
+        "@webgpu/types": "^0.1.69",
+        "@xmldom/xmldom": "^0.8.15",
+        "colord": "^2.11.0",
+        "earcut": "^3.0.2",
+        "eventemitter3": "^5.0.1",
+        "gifuct-js": "^2.1.2",
+        "ismobilejs": "^1.1.1",
+        "parse-svg-path": "^0.2.0",
+        "tiny-lru": "^11.4.7"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/pixijs"
+      }
+    },
+    "node_modules/postcss": {
+      "version": "8.5.34",
+      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.34.tgz",
+      "integrity": "sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==",
+      "dev": true,
+      "funding": [
+        {
+          "type": "opencollective",
+          "url": "https://opencollective.com/postcss/"
+        },
+        {
+          "type": "tidelift",
+          "url": "https://tidelift.com/funding/github/npm/postcss"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/ai"
+        }
+      ],
+      "license": "MIT",
+      "dependencies": {
+        "nanoid": "^3.3.20",
+        "picocolors": "^1.1.1",
+        "source-map-js": "^1.2.4"
+      },
+      "engines": {
+        "node": "^10 || ^12 || >=14"
+      }
+    },
+    "node_modules/rollup": {
+      "version": "4.70.0",
+      "resolved": "https://registry.npmjs.org/rollup/-/rollup-4.70.0.tgz",
+      "integrity": "sha512-V1dVvJBzbdrXiSRLPhOYBEXsLRDFrRODkNsQSc7cK87XOAMStuDJySBaVmETdmzCHXvKaQ+8PeZ8fJ+bF3S4iw==",
+      "dev": true,
+      "license": "MIT",
+      "dependencies": {
+        "@types/estree": "^1.0.11"
+      },
+      "bin": {
+        "rollup": "dist/bin/rollup"
+      },
+      "engines": {
+        "node": ">=18.0.0",
+        "npm": ">=8.0.0"
+      },
+      "optionalDependencies": {
+        "@rollup/rollup-android-arm-eabi": "4.70.0",
+        "@rollup/rollup-android-arm64": "4.70.0",
+        "@rollup/rollup-android-x64": "4.70.0",
+        "@rollup/rollup-darwin-arm64": "4.70.0",
+        "@rollup/rollup-darwin-x64": "4.70.0",
+        "@rollup/rollup-freebsd-arm64": "4.70.0",
+        "@rollup/rollup-freebsd-x64": "4.70.0",
+        "@rollup/rollup-linux-arm-gnueabihf": "4.70.0",
+        "@rollup/rollup-linux-arm-musleabihf": "4.70.0",
+        "@rollup/rollup-linux-arm64-gnu": "4.70.0",
+        "@rollup/rollup-linux-arm64-musl": "4.70.0",
+        "@rollup/rollup-linux-loong64-gnu": "4.70.0",
+        "@rollup/rollup-linux-loong64-musl": "4.70.0",
+        "@rollup/rollup-linux-ppc64-gnu": "4.70.0",
+        "@rollup/rollup-linux-ppc64-musl": "4.70.0",
+        "@rollup/rollup-linux-riscv64-gnu": "4.70.0",
+        "@rollup/rollup-linux-riscv64-musl": "4.70.0",
+        "@rollup/rollup-linux-s390x-gnu": "4.70.0",
+        "@rollup/rollup-linux-x64-gnu": "4.70.0",
+        "@rollup/rollup-linux-x64-musl": "4.70.0",
+        "@rollup/rollup-openbsd-x64": "4.70.0",
+        "@rollup/rollup-openharmony-arm64": "4.70.0",
+        "@rollup/rollup-win32-arm64-msvc": "4.70.0",
+        "@rollup/rollup-win32-ia32-msvc": "4.70.0",
+        "@rollup/rollup-win32-x64-gnu": "4.70.0",
+        "@rollup/rollup-win32-x64-msvc": "4.70.0",
+        "fsevents": "~2.3.2"
+      }
+    },
+    "node_modules/source-map-js": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz",
+      "integrity": "sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==",
+      "dev": true,
+      "license": "BSD-3-Clause",
+      "engines": {
+        "node": ">=6.0.0"
+      }
+    },
+    "node_modules/three": {
+      "version": "0.182.0",
+      "resolved": "https://registry.npmjs.org/three/-/three-0.182.0.tgz",
+      "integrity": "sha512-GbHabT+Irv+ihI1/f5kIIsZ+Ef9Sl5A1Y7imvS5RQjWgtTPfPnZ43JmlYI7NtCRDK9zir20lQpfg8/9Yd02OvQ==",
+      "license": "MIT"
+    },
+    "node_modules/tiny-lru": {
+      "version": "11.4.7",
+      "resolved": "https://registry.npmjs.org/tiny-lru/-/tiny-lru-11.4.7.tgz",
+      "integrity": "sha512-w/Te7uMUVeH0CR8vZIjr+XiN41V+30lkDdK+NRIDCUYKKuL9VcmaUEmaPISuwGhLlrTGh5yu18lENtR9axSxYw==",
+      "license": "BSD-3-Clause",
+      "engines": {
+        "node": ">=12"
+      }
+    },
+    "node_modules/tinyglobby": {
+      "version": "0.2.17",
+      "resolved": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
+      "integrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==",
+      "dev": true,
+      "license": "MIT",
+      "dependencies": {
+        "fdir": "^6.5.0",
+        "picomatch": "^4.0.4"
+      },
+      "engines": {
+        "node": ">=12.0.0"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/SuperchupuDev"
+      }
+    },
+    "node_modules/vite": {
+      "version": "7.3.8",
+      "resolved": "https://registry.npmjs.org/vite/-/vite-7.3.8.tgz",
+      "integrity": "sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==",
+      "dev": true,
+      "license": "MIT",
+      "dependencies": {
+        "esbuild": "^0.27.0 || ^0.28.0",
+        "fdir": "^6.5.0",
+        "picomatch": "^4.0.3",
+        "postcss": "^8.5.6",
+        "rollup": "^4.43.0",
+        "tinyglobby": "^0.2.15"
+      },
+      "bin": {
+        "vite": "bin/vite.js"
+      },
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "funding": {
+        "url": "https://github.com/vitejs/vite?sponsor=1"
+      },
+      "optionalDependencies": {
+        "fsevents": "~2.3.3"
+      },
+      "peerDependencies": {
+        "@types/node": "^20.19.0 || >=22.12.0",
+        "jiti": ">=1.21.0",
+        "less": "^4.0.0",
+        "lightningcss": "^1.21.0",
+        "sass": "^1.70.0",
+        "sass-embedded": "^1.70.0",
+        "stylus": ">=0.54.8",
+        "sugarss": "^5.0.0",
+        "terser": "^5.16.0",
+        "tsx": "^4.8.1",
+        "yaml": "^2.4.2"
+      },
+      "peerDependenciesMeta": {
+        "@types/node": {
+          "optional": true
+        },
+        "jiti": {
+          "optional": true
+        },
+        "less": {
+          "optional": true
+        },
+        "lightningcss": {
+          "optional": true
+        },
+        "sass": {
+          "optional": true
+        },
+        "sass-embedded": {
+          "optional": true
+        },
+        "stylus": {
+          "optional": true
+        },
+        "sugarss": {
+          "optional": true
+        },
+        "terser": {
+          "optional": true
+        },
+        "tsx": {
+          "optional": true
+        },
+        "yaml": {
+          "optional": true
+        }
+      }
+    }
+  }
+}
+
+
+
+===========================================================================
+FILE 3: package.json
+===========================================================================
+
+
+{
+  "name": "hybrid-motion-factory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.182.0",
+    "pixi.js": "^8.14.0",
+    "gsap": "^3.14.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0"
+  }
+}
+
+
+
+===========================================================================
+FILE 4: PATCHES\PATCH_TEMPLATE.txt
+===========================================================================
+
+
+{
+  "patch_name": "Example Patch",
+  "version": 1,
+  "instructions": "Describe what this patch changes.",
+  "safety": {
+    "all_matches_must_be_exactly_one": true,
+    "validate_all_before_writing": true,
+    "create_backup_before_writing": true,
+    "rollback_if_write_fails": true
+  },
+  "patches": [
+    {
+      "file": "controller/example.js",
+      "label": "Example replacement",
+      "find": "OLD_CODE_HERE",
+      "replace": "NEW_CODE_HERE"
+    }
+  ]
+}
+
+
+
+===========================================================================
+FILE 5: src\main.js
+===========================================================================
+
+
+import './style.css';
+
+import * as THREE from 'three';
+import { Application, Graphics } from 'pixi.js';
+import { gsap } from 'gsap';
+
+// =====================================================
+// 1. PRODUCTION CONFIGURATION
+// =====================================================
+
+const CONFIG = {
+    width: 720,
+    height: 1280,
+    fps: 30,
+    duration: 30
+};
+
+const $ = id => document.getElementById(id);
+
+const FACTORY = {
+    three: null,
+    pixi: null,
+    timeline: null,
+    objects: [],
+    selected: null,
+    nextId: 1,
+    recording: false,
+    recorder: null,
+    chunks: [],
+    composite: null,
+    context: null,
+    initialized: false
+};
+
+// =====================================================
+// 2. PORTRAIT PREVIEW FRAME
+// =====================================================
+
+function createPreviewFrame() {
+
+    const preview = $('preview');
+
+    const frame = document.createElement('div');
+
+    frame.id = 'render-frame';
+
+    Object.assign(frame.style, {
+        position: 'absolute',
+        height: '100%',
+        width: 'auto',
+        aspectRatio: '9 / 16',
+        maxWidth: '100%',
+        left: '50%',
+        top: '0',
+        transform: 'translateX(-50%)',
+        overflow: 'hidden',
+        background: '#080e19'
+    });
+
+    preview.appendChild(frame);
+
+    [
+        'three-layer',
+        'pixi-layer',
+        'preview-title'
+    ].forEach(id => {
+        frame.appendChild($(id));
+    });
+
+    return frame;
+}
+
+// =====================================================
+// 3. THREE.JS ENGINE
+// =====================================================
+
+async function createThreeEngine() {
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+        45,
+        CONFIG.width / CONFIG.height,
+        0.1,
+        100
+    );
+
+    camera.position.set(0, 1, 9);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: false,
+        powerPreference: 'low-power'
+    });
+
+    renderer.setPixelRatio(1);
+
+    renderer.setSize(
+        CONFIG.width,
+        CONFIG.height,
+        false
+    );
+
+    renderer.setClearColor(0x000000, 0);
+
+    $('three-layer').appendChild(renderer.domElement);
+
+    const ambient = new THREE.AmbientLight(
+        0xffffff,
+        1
+    );
+
+    scene.add(ambient);
+
+    return {
+        scene,
+        camera,
+        renderer,
+
+        render() {
+            renderer.render(scene, camera);
+        },
+
+        resize(width, height) {
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(width, height, false);
+        }
+    };
+}
+
+// =====================================================
+// 4. OBJECT REGISTRY
+// =====================================================
+
+function registerObject(name, type, object) {
+
+    const item = {
+        id: FACTORY.nextId++,
+        name,
+        type,
+        object
+    };
+
+    object.userData.factoryId = item.id;
+    object.userData.factoryName = name;
+    object.userData.factoryType = type;
+
+    FACTORY.three.scene.add(object);
+
+    FACTORY.objects.push(item);
+
+    selectObject(item.id);
+
+    refreshObjects();
+
+    return item;
+}
+
+function selectObject(id) {
+
+    const item = FACTORY.objects.find(
+        object => object.id === id
+    );
+
+    if (!item) return;
+
+    FACTORY.selected = item;
+
+    $('selected-name').textContent = item.name;
+
+    $('scale-control').value = item.object.scale.x;
+
+    $('scale-value').textContent =
+        item.object.scale.x.toFixed(2);
+
+    const isStack = item.object.userData.isStack;
+
+    $('spacing-control').disabled = !isStack;
+
+    if (isStack) {
+
+        const spacing = item.object.userData.spacing || 0.04;
+
+        $('spacing-control').value = spacing;
+
+        $('spacing-value').textContent =
+            spacing.toFixed(3);
+    }
+
+    refreshObjects();
+}
+
+function refreshObjects() {
+
+    const list = $('object-list');
+
+    list.innerHTML = '';
+
+    FACTORY.objects.forEach(item => {
+
+        const element = document.createElement('div');
+
+        element.className =
+            'object-item' +
+            (FACTORY.selected?.id === item.id ? ' active' : '');
+
+        element.textContent =
+            item.name + '  [' + item.type + ']';
+
+        element.addEventListener('click', () => {
+            selectObject(item.id);
+        });
+
+        list.appendChild(element);
+    });
+
+    $('project-info').innerHTML =
+        `Objects: ${FACTORY.objects.length}<br>` +
+        `Renderer: Three.js<br>` +
+        `Effects: PixiJS<br>` +
+        `Timeline: GSAP<br>` +
+        `Output: ${CONFIG.width} × ${CONFIG.height}`;
+}
+
+// =====================================================
+// 5. 3D OBJECT GENERATOR
+// =====================================================
+
+function addSphere() {
+
+    const geometry = new THREE.IcosahedronGeometry(
+        0.75,
+        2
+    );
+
+    const material = new THREE.MeshStandardMaterial({
+        color: 0x43a9ff,
+        roughness: 0.45,
+        metalness: 0.1
+    });
+
+    const sphere = new THREE.Mesh(
+        geometry,
+        material
+    );
+
+    sphere.position.x = -0.8;
+
+    const item = registerObject(
+        '3D Object ' + FACTORY.nextId,
+        'THREE',
+        sphere
+    );
+
+    FACTORY.timeline.to(
+        sphere.rotation,
+        {
+            y: Math.PI * 2,
+            x: Math.PI * 0.5,
+            duration: CONFIG.duration,
+            ease: 'none'
+        },
+        0
+    );
+
+    return item;
+}
+
+// =====================================================
+// 6. SPRITE STACKING ENGINE
+// =====================================================
+
+function createDemoStack() {
+
+    const group = new THREE.Group();
+
+    const count = 32;
+
+    for (let i = 0; i < count; i++) {
+
+        const progress = i / (count - 1);
+
+        const radius =
+            0.2 + Math.sin(progress * Math.PI) * 0.65;
+
+        const geometry = new THREE.CircleGeometry(
+            radius,
+            32
+        );
+
+        const material = new THREE.MeshBasicMaterial({
+            color: new THREE.Color().setHSL(
+                0.48 + progress * 0.12,
+                0.8,
+                0.4 + progress * 0.2
+            ),
+            side: THREE.DoubleSide
+        });
+
+        const slice = new THREE.Mesh(
+            geometry,
+            material
+        );
+
+        slice.position.z = i * 0.04;
+
+        group.add(slice);
+    }
+
+    group.position.x = 0.8;
+
+    group.userData.isStack = true;
+    group.userData.demoStack = true;
+    group.userData.spacing = 0.04;
+
+    return group;
+}
+
+function addDemoStack() {
+
+    const stack = createDemoStack();
+
+    const item = registerObject(
+        'Demo Stack ' + FACTORY.nextId,
+        'STACK',
+        stack
+    );
+
+    FACTORY.timeline.to(
+        stack.rotation,
+        {
+            y: Math.PI * 2,
+            duration: CONFIG.duration,
+            ease: 'none'
+        },
+        0
+    );
+
+    return item;
+}
+
+// =====================================================
+// 7. REAL PNG SLICE IMPORTER
+// =====================================================
+
+async function loadSpriteStack(files) {
+
+    const pngFiles = Array.from(files)
+        .filter(file => file.type === 'image/png')
+        .sort((a, b) =>
+            a.name.localeCompare(
+                b.name,
+                undefined,
+                { numeric: true }
+            )
+        );
+
+    if (!pngFiles.length) {
+        setStatus('NO PNG FILES SELECTED');
+        return;
+    }
+
+    setStatus('LOADING SPRITE SLICES...');
+
+    const loader = new THREE.TextureLoader();
+
+    const group = new THREE.Group();
+
+    group.userData.isStack = true;
+    group.userData.demoStack = false;
+    group.userData.spacing = 0.04;
+    group.userData.urls = [];
+
+    try {
+
+        const textures = await Promise.all(
+            pngFiles.map(file => {
+
+                const url = URL.createObjectURL(file);
+
+                group.userData.urls.push(url);
+
+                return loader.loadAsync(url);
+            })
+        );
+
+        const maxWidth = Math.max(
+            ...textures.map(t => t.image.width)
+        );
+
+        const maxHeight = Math.max(
+            ...textures.map(t => t.image.height)
+        );
+
+        const targetSize = 2.2;
+
+        textures.forEach((texture, index) => {
+
+            texture.colorSpace = THREE.SRGBColorSpace;
+
+            const width =
+                texture.image.width / maxWidth * targetSize;
+
+            const height =
+                texture.image.height / maxHeight * targetSize;
+
+            const geometry = new THREE.PlaneGeometry(
+                width,
+                height
+            );
+
+            const material = new THREE.MeshBasicMaterial({
+                map: texture,
+                transparent: true,
+                alphaTest: 0.01,
+                side: THREE.DoubleSide,
+                depthWrite: false
+            });
+
+            const slice = new THREE.Mesh(
+                geometry,
+                material
+            );
+
+            slice.position.z =
+                (index - (textures.length - 1) / 2) * 0.04;
+
+            group.add(slice);
+        });
+
+        group.position.x = 0.8;
+
+        const item = registerObject(
+            `PNG Stack ${textures.length} Layers`,
+            'PNG STACK',
+            group
+        );
+
+        FACTORY.timeline.to(
+            group.rotation,
+            {
+                y: Math.PI * 2,
+                duration: CONFIG.duration,
+                ease: 'none'
+            },
+            0
+        );
+
+        setStatus(
+            `LOADED ${textures.length} SPRITE SLICES`
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        group.traverse(child => {
+
+            if (child.isMesh) {
+
+                child.geometry.dispose();
+                child.material.map?.dispose();
+                child.material.dispose();
+            }
+        });
+
+        group.userData.urls.forEach(
+            url => URL.revokeObjectURL(url)
+        );
+
+        setStatus('SPRITE LOADING ERROR');
+    }
+}
+
+// =====================================================
+// 8. OBJECT PROPERTIES
+// =====================================================
+
+function updateScale(value) {
+
+    if (!FACTORY.selected) return;
+
+    FACTORY.selected.object.scale.setScalar(value);
+
+    $('scale-value').textContent = value.toFixed(2);
+}
+
+function updateSpacing(value) {
+
+    const item = FACTORY.selected;
+
+    if (!item || !item.object.userData.isStack) return;
+
+    const group = item.object;
+
+    group.userData.spacing = value;
+
+    group.children.forEach((slice, index) => {
+
+        if (group.userData.demoStack) {
+
+            slice.position.z = index * value;
+
+        } else {
+
+            slice.position.z =
+                (index - (group.children.length - 1) / 2) * value;
+        }
+    });
+
+    $('spacing-value').textContent = value.toFixed(3);
+}
+
+function deleteSelected() {
+
+    const item = FACTORY.selected;
+
+    if (!item) return;
+
+    FACTORY.three.scene.remove(item.object);
+
+    FACTORY.timeline.getChildren().forEach(tween => {
+
+        if (tween.targets().includes(item.object.rotation)) {
+            FACTORY.timeline.remove(tween);
+        }
+    });
+
+    item.object.traverse(child => {
+
+        if (!child.isMesh) return;
+
+        child.geometry.dispose();
+
+        if (Array.isArray(child.material)) {
+
+            child.material.forEach(material => {
+                material.map?.dispose();
+                material.dispose();
+            });
+
+        } else {
+
+            child.material.map?.dispose();
+            child.material.dispose();
+        }
+    });
+
+    item.object.userData.urls?.forEach(
+        url => URL.revokeObjectURL(url)
+    );
+
+    FACTORY.objects = FACTORY.objects.filter(
+        object => object.id !== item.id
+    );
+
+    FACTORY.selected = null;
+
+    $('selected-name').textContent = 'No selection';
+
+    $('spacing-control').disabled = true;
+
+    refreshObjects();
+}
+
+// =====================================================
+// 9. PIXI.JS PARTICLE ENGINE
+// =====================================================
+
+async function createPixiEngine() {
+
+    const app = new Application();
+
+    await app.init({
+
+        width: CONFIG.width,
+        height: CONFIG.height,
+
+        backgroundAlpha: 0,
+
+        antialias: false,
+
+        resolution: 1,
+
+        autoDensity: false
+    });
+
+    $('pixi-layer').appendChild(app.canvas);
+
+    const particles = [];
+
+    for (let i = 0; i < 35; i++) {
+
+        const particle = new Graphics()
+            .circle(0, 0, Math.random() * 3 + 1)
+            .fill({
+                color: 0x8bdcff,
+                alpha: 0.7
+            });
+
+        particle.x = Math.random() * CONFIG.width;
+        particle.y = Math.random() * CONFIG.height;
+
+        app.stage.addChild(particle);
+
+        particles.push(particle);
+
+        const tween = gsap.to(particle, {
+
+            x: particle.x + Math.random() * 100 - 50,
+
+            y: particle.y - Math.random() * 180,
+
+            alpha: 0.1,
+
+            duration: Math.random() * 4 + 3,
+
+            repeat: -1,
+
+            yoyo: true,
+
+            ease: 'sine.inOut'
+        });
+
+        // Particle animations run independently.
+        // They are paused and resumed with the master timeline.
+        FACTORY.particleTweens.push(tween);
+    }
+
+    return {
+        app,
+        particles,
+
+        resize(width, height) {
+            app.renderer.resize(width, height);
+        }
+    };
+}
+
+// =====================================================
+// 10. MASTER TIMELINE
+// =====================================================
+
+function createTimeline() {
+
+    FACTORY.timeline = gsap.timeline({
+
+        paused: true,
+
+        onUpdate: updateTimeDisplay,
+
+        onComplete: updateTimeDisplay
+    });
+
+    FACTORY.timeline.to(
+        { progress: 0 },
+        {
+            progress: 1,
+            duration: CONFIG.duration,
+            ease: 'none'
+        },
+        0
+    );
+}
+
+function playTimeline() {
+
+    FACTORY.timeline.play();
+
+    FACTORY.particleTweens.forEach(
+        tween => tween.resume()
+    );
+}
+
+function pauseTimeline() {
+
+    FACTORY.timeline.pause();
+
+    FACTORY.particleTweens.forEach(
+        tween => tween.pause()
+    );
+}
+
+function resetTimeline() {
+
+    FACTORY.timeline.pause();
+    FACTORY.timeline.progress(0);
+
+    FACTORY.particleTweens.forEach(
+        tween => tween.pause(0)
+    );
+
+    updateTimeDisplay();
+}
+
+function formatTime(seconds) {
+
+    const minutes = Math.floor(seconds / 60);
+
+    const remaining = Math.floor(seconds % 60);
+
+    return (
+        String(minutes).padStart(2, '0') +
+        ':' +
+        String(remaining).padStart(2, '0')
+    );
+}
+
+function updateTimeDisplay() {
+
+    const current = FACTORY.timeline.time();
+
+    $('timeline-control').value = current;
+
+    $('time-display').textContent =
+        `${formatTime(current)} / ${formatTime(CONFIG.duration)}`;
+}
+
+// =====================================================
+// 11. HYBRID COMPOSITOR
+// =====================================================
+
+function createCompositor() {
+
+    const canvas = document.createElement('canvas');
+
+    canvas.width = CONFIG.width;
+    canvas.height = CONFIG.height;
+
+    const context = canvas.getContext('2d');
+
+    FACTORY.composite = canvas;
+    FACTORY.context = context;
+}
+
+function renderComposition() {
+
+    if (!FACTORY.initialized) return;
+
+    FACTORY.three.render();
+
+    const context = FACTORY.context;
+
+    const width = CONFIG.width;
+    const height = CONFIG.height;
+
+    context.clearRect(0, 0, width, height);
+
+    // Background
+
+    const gradient = context.createRadialGradient(
+        width / 2,
+        height / 2,
+        20,
+        width / 2,
+        height / 2,
+        height
+    );
+
+    gradient.addColorStop(0, '#243b55');
+    gradient.addColorStop(1, '#080d19');
+
+    context.fillStyle = gradient;
+
+    context.fillRect(0, 0, width, height);
+
+    // Three.js layer
+
+    context.drawImage(
+        FACTORY.three.renderer.domElement,
+        0,
+        0,
+        width,
+        height
+    );
+
+    // PixiJS layer
+
+    context.drawImage(
+        FACTORY.pixi.app.canvas,
+        0,
+        0,
+        width,
+        height
+    );
+
+    // Typography overlay
+
+    context.save();
+
+    context.textAlign = 'center';
+
+    context.fillStyle = '#ffffff';
+
+    context.shadowColor = '#000000';
+    context.shadowBlur = 15;
+
+    context.font = 'bold 48px Arial';
+
+    context.fillText(
+        $('title-text').textContent,
+        width / 2,
+        150
+    );
+
+    context.shadowBlur = 0;
+
+    context.fillStyle = '#b9d7ff';
+
+    context.font = '16px Arial';
+
+    context.fillText(
+        $('subtitle-text').textContent,
+        width / 2,
+        185
+    );
+
+    context.restore();
+}
+
+function startRenderLoop() {
+
+    function loop() {
+
+        requestAnimationFrame(loop);
+
+        renderComposition();
+    }
+
+    loop();
+}
+
+// =====================================================
+// 12. VIDEO EXPORT
+// =====================================================
+
+function updateOutputSettings() {
+
+    CONFIG.width = Math.max(
+        180,
+        Number($('video-width').value) || 720
+    );
+
+    CONFIG.height = Math.max(
+        320,
+        Number($('video-height').value) || 1280
+    );
+
+    CONFIG.fps = Number($('video-fps').value) || 30;
+
+    CONFIG.duration = Math.min(
+        120,
+        Math.max(1, Number($('video-duration').value) || 30)
+    );
+
+    FACTORY.three.resize(
+        CONFIG.width,
+        CONFIG.height
+    );
+
+    FACTORY.pixi.resize(
+        CONFIG.width,
+        CONFIG.height
+    );
+
+    FACTORY.composite.width = CONFIG.width;
+    FACTORY.composite.height = CONFIG.height;
+
+    refreshObjects();
+}
+
+function startExport() {
+
+    if (FACTORY.recording) return;
+
+    if (!window.MediaRecorder) {
+
+        $('export-status').textContent =
+            'MediaRecorder is not supported by this browser';
+
+        return;
+    }
+
+    updateOutputSettings();
+
+    const canvas = FACTORY.composite;
+
+    if (!canvas.captureStream) {
+
+        $('export-status').textContent =
+            'Canvas recording is not supported';
+
+        return;
+    }
+
+    const mimeTypes = [
+        'video/webm;codecs=vp9',
+        'video/webm;codecs=vp8',
+        'video/webm'
+    ];
+
+    const mimeType = mimeTypes.find(
+        type => MediaRecorder.isTypeSupported(type)
+    );
+
+    if (!mimeType) {
+
+        $('export-status').textContent =
+            'No supported WebM recording format';
+
+        return;
+    }
+
+    FACTORY.chunks = [];
+
+    resetTimeline();
+
+    const stream = canvas.captureStream(CONFIG.fps);
+
+    const recorder = new MediaRecorder(stream, {
+        mimeType,
+        videoBitsPerSecond: 5000000
+    });
+
+    FACTORY.recorder = recorder;
+
+    recorder.ondataavailable = event => {
+
+        if (event.data.size > 0) {
+            FACTORY.chunks.push(event.data);
+        }
+    };
+
+    recorder.onstop = () => {
+
+        const blob = new Blob(
+            FACTORY.chunks,
+            { type: mimeType }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+
+        link.href = url;
+
+        link.download = 'hybrid-production-base.webm';
+
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+
+        stream.getTracks().forEach(track => track.stop());
+
+        $('export-status').textContent =
+            'VIDEO EXPORT COMPLETED';
+
+        $('stop-export').disabled = true;
+
+        FACTORY.recording = false;
+    };
+
+    FACTORY.recording = true;
+
+    $('stop-export').disabled = false;
+
+    $('export-status').textContent =
+        'RECORDING... DO NOT CLOSE THE BROWSER';
+
+    recorder.start(1000);
+
+    playTimeline();
+
+    // Stop after the configured duration.
+
+    FACTORY.exportTimer = setTimeout(() => {
+
+        stopExport();
+
+    }, CONFIG.duration * 1000);
+}
+
+function stopExport() {
+
+    if (!FACTORY.recording || !FACTORY.recorder) return;
+
+    clearTimeout(FACTORY.exportTimer);
+
+    pauseTimeline();
+
+    FACTORY.recorder.stop();
+
+    FACTORY.recording = false;
+
+    $('export-status').textContent = 'FINALIZING VIDEO...';
+
+    $('stop-export').disabled = true;
+}
+
+// =====================================================
+// 13. UI CONNECTIONS
+// =====================================================
+
+function connectUI() {
+
+    $('add-sphere').onclick = addSphere;
+
+    $('add-stack').onclick = addDemoStack;
+
+    $('upload-slices').onclick = () => {
+        $('slice-input').click();
+    };
+
+    $('slice-input').onchange = async event => {
+
+        await loadSpriteStack(event.target.files);
+
+        event.target.value = '';
+    };
+
+    $('delete-object').onclick = deleteSelected;
+
+    $('scale-control').oninput = event => {
+        updateScale(Number(event.target.value));
+    };
+
+    $('spacing-control').oninput = event => {
+        updateSpacing(Number(event.target.value));
+    };
+
+    $('play-button').onclick = playTimeline;
+
+    $('pause-button').onclick = pauseTimeline;
+
+    $('reset-button').onclick = resetTimeline;
+
+    $('timeline-control').oninput = event => {
+
+        pauseTimeline();
+
+        FACTORY.timeline.time(
+            Number(event.target.value)
+        );
+
+        updateTimeDisplay();
+    };
+
+    $('export-video').onclick = startExport;
+
+    $('stop-export').onclick = stopExport;
+
+    $('new-scene').onclick = () => {
+
+        if (FACTORY.recording) return;
+
+        const confirmed = confirm(
+            'Remove all scene objects and start a new scene?'
+        );
+
+        if (!confirmed) return;
+
+        [...FACTORY.objects].forEach(item => {
+
+            FACTORY.selected = item;
+
+            deleteSelected();
+        });
+
+        resetTimeline();
+
+        status('NEW SCENE READY');
+    };
+
+    // Apply changed output settings before export.
+}
+
+// =====================================================
+// 14. STATUS
+// =====================================================
+
+function setStatus(message) {
+
+    $('engine-status').textContent = message;
+}
+
+// =====================================================
+// 15. INITIALIZE PRODUCTION FACTORY
+// =====================================================
+
+async function initializeFactory() {
+
+    try {
+
+        FACTORY.particleTweens = [];
+
+        createPreviewFrame();
+
+        setStatus('INITIALIZING THREE.JS...');
+
+        FACTORY.three = await createThreeEngine();
+
+        setStatus('INITIALIZING PIXI.JS...');
+
+        FACTORY.pixi = await createPixiEngine();
+
+        createTimeline();
+
+        createCompositor();
+
+        connectUI();
+
+        // Initial scene
+
+        addSphere();
+
+        addDemoStack();
+
+        // Pause particle movement initially
+
+        FACTORY.particleTweens.forEach(
+            tween => tween.pause()
+        );
+
+        FACTORY.initialized = true;
+
+        startRenderLoop();
+
+        refreshObjects();
+
+        updateTimeDisplay();
+
+        setStatus('PRODUCTION BASE READY');
+
+        $('export-status').textContent =
+            'Ready to export';
+
+    } catch (error) {
+
+        console.error('FACTORY ERROR:', error);
+
+        setStatus('INITIALIZATION ERROR');
+
+        $('export-status').textContent =
+            error.message;
+    }
+}
+
+initializeFactory();
+
+
+
+===========================================================================
+FILE 6: src\style.css
+===========================================================================
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b1019;
+    color: #e5edf8;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+#app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#topbar {
+    height: 58px;
+    flex-shrink: 0;
+    background: #111a28;
+    border-bottom: 1px solid #27364a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+.brand strong {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    font-size: 9px;
+    color: #7e9ab9;
+}
+
+.top-actions {
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid #34465d;
+    border-radius: 4px;
+    padding: 9px 12px;
+    background: #1a2b40;
+    color: white;
+    font-size: 10px;
+}
+
+button:hover {
+    background: #294563;
+}
+
+button.primary {
+    background: #1268a8;
+    border-color: #398ccc;
+}
+
+button.danger {
+    background: #5b2833;
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#workspace {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) 210px;
+    gap: 10px;
+    padding: 10px;
+    flex: 1;
+    min-height: 0;
+}
+
+#left-panel,
+#right-panel {
+    background: #121d2b;
+    border: 1px solid #27384d;
+    border-radius: 6px;
+    padding: 12px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+h3 {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #91abc9;
+    margin: 5px 0 13px;
+}
+
+#left-panel button {
+    width: 100%;
+    margin-bottom: 7px;
+}
+
+.panel-divider {
+    height: 1px;
+    background: #29394c;
+    margin: 15px 0;
+}
+
+#object-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.object-item {
+    padding: 9px;
+    font-size: 10px;
+    background: #1b2a3b;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.object-item.active {
+    background: #174c76;
+    border: 1px solid #4799d3;
+}
+
+#selected-name {
+    font-size: 11px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+label {
+    display: block;
+    font-size: 10px;
+    color: #a7bdd6;
+    margin: 13px 0 6px;
+}
+
+label span {
+    float: right;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #4bafff;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 8px;
+    background: #1b2a3b;
+    color: white;
+    border: 1px solid #354960;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+#center-panel {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#preview-toolbar {
+    height: 34px;
+    background: #121d2b;
+    border: 1px solid #27384d;
+    border-radius: 5px;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+#engine-status {
+    color: #55dda5;
+}
+
+#preview {
+    position: relative;
+    flex: 1;
+    min-height: 180px;
+    overflow: hidden;
+    background: radial-gradient(circle, #233e58, #080e19);
+    border: 1px solid #344b64;
+    border-radius: 5px;
+}
+
+#three-layer,
+#pixi-layer {
+    position: absolute;
+    inset: 0;
+}
+
+#three-layer {
+    z-index: 1;
+}
+
+#pixi-layer {
+    z-index: 2;
+    pointer-events: none;
+}
+
+#three-layer canvas,
+#pixi-layer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#preview-title {
+    position: absolute;
+    z-index: 3;
+    top: 8%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+#title-text {
+    font-size: clamp(18px, 3vw, 42px);
+    letter-spacing: 5px;
+    margin: 0;
+    text-shadow: 0 2px 15px #000;
+}
+
+#subtitle-text {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #c0d8ef;
+}
+
+#transport {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #121d2b;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+#time-display {
+    margin-left: auto;
+    font-size: 11px;
+    color: #9db5d1;
+}
+
+#timeline-area {
+    background: #121d2b;
+    border: 1px solid #27384d;
+    border-radius: 5px;
+    padding: 12px;
+}
+
+.timeline-heading {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+.timeline-heading span {
+    color: #8da7c4;
+}
+
+#timeline-track {
+    height: 34px;
+    background: #1a2b40;
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    border-radius: 4px;
+    gap: 10px;
+}
+
+.timeline-track-label {
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.timeline-bar {
+    flex: 1;
+    height: 10px;
+    background: linear-gradient(90deg, #2878bb, #36b9a7);
+    border-radius: 3px;
+}
+
+#export-status,
+#project-info {
+    font-size: 10px;
+    line-height: 1.8;
+    color: #a8bed7;
+}
+
+#right-panel button {
+    width: 100%;
+}
+
+#footer {
+    height: 25px;
+    flex-shrink: 0;
+    padding: 0 15px;
+    background: #101927;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    color: #7089a5;
+}
+
+@media(max-width: 850px) {
+    #workspace {
+        grid-template-columns: 180px minmax(0, 1fr);
+    }
+
+    #right-panel {
+        display: none;
+    }
+}
+
+@media(max-width: 550px) {
+    #workspace {
+        grid-template-columns: 1fr;
+    }
+
+    #left-panel {
+        display: none;
+    }
+}
+
+
+
+===========================================================================
+FILE 7: SYSTEM\backup\BACKUP.BAT
+===========================================================================
+
+@echo off
+title CONTENT FACTORY - BACKUP SYSTEM
+
+cd /d "%~dp0"
+
+echo ==========================================
+echo       CONTENT FACTORY BACKUP SYSTEM
+echo ==========================================
+echo.
+
+python BACKUP.PY
+
+echo.
+echo ==========================================
+echo Backup process finished.
+echo ==========================================
+pause
+
+
+===========================================================================
+FILE 8: SYSTEM\backup\BACKUP.PY
+===========================================================================
+
+
+from pathlib import Path
+from datetime import datetime
+
+# ============================================================
+# CONTENT FACTORY - FULL SOURCE BACKUP
+# ============================================================
+
+PROJECT = Path(__file__).resolve().parents[2]
+BACKUP_DIR = PROJECT / "BACKUPS"
+
+TIMESTAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
+OUTPUT = BACKUP_DIR / f"CONTENT_FACTORY_BACKUP_{TIMESTAMP}.txt"
+
+INCLUDE_EXTENSIONS = {
+    ".html", ".css", ".js", ".mjs", ".py",
+    ".json", ".md", ".txt", ".xml", ".yaml",
+    ".yml", ".ts", ".tsx", ".jsx", ".sql",
+    ".sh", ".bat", ".ps1", ".env"
+}
+
+EXCLUDE_DIRS = {
+    ".git", "__pycache__", "node_modules",
+    ".venv", "venv", "dist", "build",
+    "BACKUPS", ".cache", "cache",
+    "renders", "frames", "temp", "tmp"
+}
+
+def collect_files():
+    files = []
+
+    for path in PROJECT.rglob("*"):
+        if not path.is_file():
+            continue
+
+        relative = path.relative_to(PROJECT)
+
+        if any(part in EXCLUDE_DIRS for part in relative.parts):
+            continue
+
+        if path.suffix.lower() in INCLUDE_EXTENSIONS:
+            files.append(path)
+
+    return sorted(files)
+
+def create_backup():
+    BACKUP_DIR.mkdir(parents=True, exist_ok=True)
+
+    files = collect_files()
+    errors = []
+
+    print("=" * 65)
+    print("       CONTENT FACTORY - FULL SOURCE BACKUP")
+    print("=" * 65)
+    print(f"Project : {PROJECT}")
+    print(f"Output  : {OUTPUT}")
+    print(f"Files   : {len(files)}")
+    print("-" * 65)
+
+    with OUTPUT.open("w", encoding="utf-8") as backup:
+        backup.write("=" * 75 + "\n")
+        backup.write("CONTENT FACTORY - COMPLETE SOURCE BACKUP\n")
+        backup.write("=" * 75 + "\n")
+        backup.write(f"Backup Date : {datetime.now()}\n")
+        backup.write(f"Project     : {PROJECT}\n")
+        backup.write(f"Total Files : {len(files)}\n")
+        backup.write("=" * 75 + "\n\n")
+
+        for index, path in enumerate(files, start=1):
+            relative = path.relative_to(PROJECT)
+
+            try:
+                content = path.read_text(
+                    encoding="utf-8",
+                    errors="replace"
+                )
+
+                backup.write("\n" + "=" * 75 + "\n")
+                backup.write(f"FILE {index}: {relative}\n")
+                backup.write("=" * 75 + "\n\n")
+                backup.write(content)
+                backup.write("\n\n")
+
+                print(f"[{index}/{len(files)}] Backed up: {relative}")
+
+            except Exception as error:
+                errors.append((relative, str(error)))
+                print(f"[ERROR] {relative}: {error}")
+
+        backup.write("\n" + "=" * 75 + "\n")
+        backup.write(f"BACKUP COMPLETED: {datetime.now()}\n")
+        backup.write(f"FILES PROCESSED: {len(files) - len(errors)}\n")
+        backup.write(f"ERRORS: {len(errors)}\n")
+        backup.write("=" * 75 + "\n")
+
+    print("\n" + "=" * 65)
+    print("BACKUP PROCESS FINISHED")
+    print(f"Backup file: {OUTPUT}")
+    print(f"Successful : {len(files) - len(errors)}")
+    print(f"Errors     : {len(errors)}")
+    print("=" * 65)
+
+    if errors:
+        print("\nFiles with errors:")
+        for path, error in errors:
+            print(f"- {path}: {error}")
+
+if __name__ == "__main__":
+    create_backup()
+
+
+
+===========================================================================
+FILE 9: SYSTEM\logs\PATCH_LOG.txt
+===========================================================================
+
+
+=================================================================
+Date   : 2026-12-04 10:58:08.345523
+Patch  : PATCH_TEMPLATE.txt
+Status : VALIDATION FAILED
+Details: No files modified.
+
+
+
+===========================================================================
+FILE 10: SYSTEM\patch\PATCH.BAT
+===========================================================================
+
+
+@echo off
+title CONTENT FACTORY - PATCH SYSTEM
+
+cd /d "%~dp0"
+
+echo ==========================================
+echo       CONTENT FACTORY PATCH SYSTEM
+echo ==========================================
+echo.
+
+python PATCH.PY
+
+echo.
+echo ==========================================
+echo Patch process finished.
+echo ==========================================
+pause
+
+
+
+===========================================================================
+FILE 11: SYSTEM\patch\PATCH.PY
+===========================================================================
+
+
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from datetime import datetime
+
+try:
+    from dotenv import load_dotenv
+    _HAS_DOTENV = True
+except Exception:
+    _HAS_DOTENV = False
+
+
+PROJECT = Path(__file__).resolve().parents[2]
+PATCH_DIR = PROJECT / "PATCHES"
+BACKUP_DIR = PROJECT / "BACKUPS"
+LOG_DIR = PROJECT / "SYSTEM" / "logs"
+ENV_PATH = PROJECT / ".env"
+
+EXCLUDED_PARTS = {
+    ".git", "__pycache__", "node_modules",
+    ".venv", "venv", "dist", "build",
+    "BACKUPS", "PATCHES"
+}
+
+
+def load_env():
+    env = {}
+    if ENV_PATH.exists():
+        env = {}
+        for line in ENV_PATH.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip()
+            if (val.startswith('"') and val.endswith('"')) or (val.startswith("'") and val.endswith("'")):
+                val = val[1:-1]
+            env[key] = val
+    return env
+
+
+def run_git(args, check=True):
+    git_exe = shutil.which("git") or "git"
+    result = subprocess.run(
+        [git_exe, *args],
+        cwd=str(PROJECT),
+        capture_output=True,
+        text=True,
+        shell=False,
+    )
+    if check and result.returncode != 0:
+        err = (result.stderr or "").strip()
+        err = err.replace("https://", "https://***REDACTED***")
+        raise RuntimeError(f"git {' '.join(args)} failed: {err}")
+    return result
+
+
+def auto_push(patch_name):
+    """
+    Commit and push the applied patch changes to GitHub.
+    Requires: git installed + GITHUB_USER, GITHUB_REPO, GITHUB_BRANCH, GITHUB_TOKEN in .env
+    """
+    env = load_env()
+    user = env.get("GITHUB_USER", "")
+    repo = env.get("GITHUB_REPO", "")
+    branch = env.get("GITHUB_BRANCH", "main")
+    token = env.get("GITHUB_TOKEN", "")
+
+    if not (user and repo and token):
+        print("[AUTO_PUSH] Skipped: GitHub credentials missing in .env")
+        return False
+
+    try:
+        # Stage all changes (gitignored files like .env/BACKUPS/output are excluded via .gitignore)
+        run_git(["add", "-A"])
+
+        # Check if anything changed
+        status = run_git(["status", "--porcelain"], check=False)
+        if not status.stdout.strip():
+            print("[AUTO_PUSH] No changes to commit.")
+            return False
+
+        commit_msg = f"PATCH: {patch_name}"
+        commit_result = run_git(["commit", "-m", commit_msg], check=False)
+        if commit_result.returncode != 0:
+            # Nothing to commit (no tracked changes) -> skip push
+            print("[AUTO_PUSH] No commit created (working tree clean). Skipping push.")
+            return False
+
+        remote_url = f"https://{user}:{token}@github.com/{user}/{repo}.git"
+        branch_ref = branch or "main"
+        push_result = run_git(["push", remote_url, branch_ref], check=False)
+        if push_result.returncode != 0:
+            err = (push_result.stderr or "").strip()
+            err = err.replace(f"https://{user}:{token}@", "https://***REDACTED***@")
+            raise RuntimeError(f"git push failed: {err}")
+
+        print(f"[AUTO_PUSH] Pushed patch '{patch_name}' to {user}/{repo}@{branch_ref}")
+        return True
+
+    except Exception as error:
+        print(f"[AUTO_PUSH] FAILED: {error}")
+        return False
+
+
+def print_header():
+    print("=" * 65)
+    print("       CONTENT FACTORY - PATCH ENGINE")
+    print("=" * 65)
+    print(f"Project : {PROJECT}")
+    print(f"Patches : {PATCH_DIR}")
+    print(f"Backups : {BACKUP_DIR}")
+    print("=" * 65)
+
+
+def choose_patch_file():
+    PATCH_DIR.mkdir(parents=True, exist_ok=True)
+
+    patch_files = sorted(
+        p for p in PATCH_DIR.glob("*.txt")
+        if p.is_file()
+    )
+
+    if not patch_files:
+        print("\nNo .txt patch files found in PATCHES.")
+        print("Create a patch instruction file first.")
+        return None
+
+    print("\nAVAILABLE PATCH FILES")
+    print("-" * 50)
+
+    for index, path in enumerate(patch_files, start=1):
+        print(f"{index}. {path.name}")
+
+    while True:
+        choice = input("\nSelect patch number (0 to cancel): ").strip()
+
+        if choice == "0":
+            return None
+
+        if choice.isdigit():
+            number = int(choice)
+            if 1 <= number <= len(patch_files):
+                return patch_files[number - 1]
+
+        print("Invalid selection. Try again.")
+
+
+def load_patch_file(patch_file):
+    try:
+        with patch_file.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        if not isinstance(data, dict):
+            raise ValueError("Patch file must contain a JSON object.")
+
+        patches = data.get("patches")
+
+        if not isinstance(patches, list) or not patches:
+            raise ValueError("Missing or empty 'patches' list.")
+
+        return data
+
+    except Exception as error:
+        print(f"\nPATCH FILE ERROR: {error}")
+        return None
+
+
+def resolve_target(relative_path):
+    if not isinstance(relative_path, str) or not relative_path.strip():
+        raise ValueError("Invalid or empty target file path.")
+
+    relative = Path(relative_path)
+
+    if relative.is_absolute():
+        raise ValueError("Absolute paths are not allowed.")
+
+    if ".." in relative.parts:
+        raise ValueError("Path traversal is not allowed.")
+
+    target = (PROJECT / relative).resolve()
+
+    if not target.is_relative_to(PROJECT):
+        raise ValueError("Target is outside the project folder.")
+
+    if any(part in EXCLUDED_PARTS for part in relative.parts):
+        raise ValueError("Target is inside an excluded directory.")
+
+    if not target.is_file():
+        raise FileNotFoundError(f"Target file not found: {relative_path}")
+
+    return target
+
+
+def validate_patches(data):
+    print("\nVALIDATING PATCH OPERATIONS")
+    print("-" * 60)
+
+    validated = []
+    errors = []
+    file_contents = {}
+
+    for index, patch in enumerate(data["patches"], start=1):
+        label = patch.get("label", f"Operation {index}")
+
+        try:
+            if not isinstance(patch, dict):
+                raise ValueError("Patch operation must be an object.")
+
+            file_name = patch.get("file")
+            find_text = patch.get("find")
+            replace_text = patch.get("replace", "")
+
+            if not isinstance(find_text, str) or not find_text:
+                raise ValueError("'find' must be a non-empty string.")
+
+            if not isinstance(replace_text, str):
+                raise ValueError("'replace' must be a string.")
+
+            target = resolve_target(file_name)
+
+            if target not in file_contents:
+                file_contents[target] = target.read_text(
+                    encoding="utf-8",
+                    errors="strict"
+                )
+
+            content = file_contents[target]
+            occurrences = content.count(find_text)
+
+            if occurrences != 1:
+                raise ValueError(
+                    f"Expected exactly 1 match, found {occurrences}."
+                )
+
+            file_contents[target] = content.replace(
+                find_text,
+                replace_text,
+                1
+            )
+
+            validated.append({
+                "file": target,
+                "label": label
+            })
+
+            print(f"[VALID] {label}")
+
+        except Exception as error:
+            errors.append((label, str(error)))
+            print(f"[INVALID] {label}: {error}")
+
+    if errors:
+        print("\nPATCH VALIDATION FAILED")
+        print("No files have been modified.")
+        return None
+
+    print("\nALL PATCH OPERATIONS VALIDATED.")
+    return file_contents, validated
+
+
+def create_backup(file_contents):
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    backup_dir = BACKUP_DIR / f"BACKUP_BEFORE_PATCH_{timestamp}"
+
+    backup_dir.mkdir(parents=True, exist_ok=False)
+
+    for target in file_contents:
+        relative = target.relative_to(PROJECT)
+        backup_file = backup_dir / relative
+        backup_file.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(target, backup_file)
+
+    print(f"\nBackup created: {backup_dir}")
+    return backup_dir
+
+
+def write_patches(file_contents, backup_dir):
+    temporary_files = {}
+    written_files = []
+
+    try:
+        # Prepare all temporary files before replacing originals.
+        for target, content in file_contents.items():
+            temp_file = target.with_name(target.name + ".patchtmp")
+            temp_file.write_text(content, encoding="utf-8", newline="")
+            temporary_files[target] = temp_file
+
+        # Replace originals only after all temporary files are ready.
+        for target, temp_file in temporary_files.items():
+            temp_file.replace(target)
+            written_files.append(target)
+
+        return True
+
+    except Exception as error:
+        print(f"\nWRITE ERROR: {error}")
+        print("Starting rollback...")
+
+        rollback_errors = []
+
+        for target in written_files:
+            try:
+                relative = target.relative_to(PROJECT)
+                backup_file = backup_dir / relative
+                shutil.copy2(backup_file, target)
+                print(f"[RESTORED] {relative}")
+            except Exception as rollback_error:
+                rollback_errors.append((target, rollback_error))
+
+        for temp_file in temporary_files.values():
+            try:
+                if temp_file.exists():
+                    temp_file.unlink()
+            except OSError:
+                pass
+
+        if rollback_errors:
+            print("\nCRITICAL: Some rollback operations failed.")
+            for target, error in rollback_errors:
+                print(f"{target}: {error}")
+        else:
+            print("Rollback completed.")
+
+        return False
+
+    finally:
+        for temp_file in temporary_files.values():
+            try:
+                if temp_file.exists():
+                    temp_file.unlink()
+            except OSError:
+                pass
+
+
+def write_log(patch_name, status, details):
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+    log_file = LOG_DIR / "PATCH_LOG.txt"
+
+    with log_file.open("a", encoding="utf-8") as file:
+        file.write("\n" + "=" * 65 + "\n")
+        file.write(f"Date   : {datetime.now()}\n")
+        file.write(f"Patch  : {patch_name}\n")
+        file.write(f"Status : {status}\n")
+        file.write(f"Details: {details}\n")
+
+
+def main():
+    print_header()
+
+    patch_file = choose_patch_file()
+
+    if patch_file is None:
+        print("\nPatch cancelled.")
+        return
+
+    data = load_patch_file(patch_file)
+
+    if data is None:
+        return
+
+    print(f"\nPatch name: {data.get('patch_name', patch_file.name)}")
+    print(f"Operations: {len(data['patches'])}")
+
+    result = validate_patches(data)
+
+    if result is None:
+        write_log(patch_file.name, "VALIDATION FAILED", "No files modified.")
+        return
+
+    file_contents, validated = result
+
+    print("\n" + "=" * 65)
+    print("PATCH VALIDATION SUCCESSFUL")
+    print(f"Files affected: {len(file_contents)}")
+    print(f"Operations    : {len(validated)}")
+    print("=" * 65)
+
+    confirmation = input(
+        "\nApply these changes? Type YES to continue: "
+    ).strip()
+
+    if confirmation != "YES":
+        print("\nPatch cancelled. No files modified.")
+        write_log(patch_file.name, "CANCELLED", "User cancelled.")
+        return
+
+    try:
+        backup_dir = create_backup(file_contents)
+    except Exception as error:
+        print(f"\nBACKUP FAILED: {error}")
+        print("Patch stopped. No files modified.")
+        write_log(patch_file.name, "BACKUP FAILED", str(error))
+        return
+
+    success = write_patches(file_contents, backup_dir)
+
+    if success:
+        print("\nPATCH APPLIED SUCCESSFULLY.")
+        write_log(
+            patch_file.name,
+            "SUCCESS",
+            f"{len(validated)} operations applied."
+        )
+
+        # Auto-push applied patch changes to GitHub (best-effort; logged, not blocking patch result)
+        auto_push(patch_file.name)
+
+    else:
+        print("\nPATCH FAILED. Check rollback status above.")
+        write_log(patch_file.name, "WRITE FAILED", "Check rollback status.")
+
+
+if __name__ == "__main__":
+    main()
+
+
+
+===========================================================================
+BACKUP COMPLETED: 2026-12-08 18:39:40.266332
+FILES PROCESSED: 11
+ERRORS: 0
+===========================================================================
