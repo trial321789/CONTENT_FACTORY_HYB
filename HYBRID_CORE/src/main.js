@@ -1112,16 +1112,19 @@ function connectUI() {
 
     $('add-stack').onclick = addDemoStack;
 
-    $('upload-slices').onclick = () => {
-        $('slice-input').click();
-    };
+    // PNG importing is optional. The procedural story does not use it.
+    // Guard legacy controls because the upload UI may be hidden or absent.
+    const uploadButton = $('upload-slices');
+    const sliceInput = $('slice-input');
 
-    $('slice-input').onchange = async event => {
+    if (uploadButton && sliceInput) {
+        uploadButton.onclick = () => sliceInput.click();
 
-        await loadSpriteStack(event.target.files);
-
-        event.target.value = '';
-    };
+        sliceInput.onchange = async event => {
+            await loadSpriteStack(event.target.files);
+            event.target.value = '';
+        };
+    }
 
     $('delete-object').onclick = deleteSelected;
 
