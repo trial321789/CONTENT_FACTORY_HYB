@@ -68,7 +68,37 @@ function createPreviewFrame() {
         frame.appendChild($(id));
     });
 
+    requestAnimationFrame(updatePreviewFrame);
+
     return frame;
+}
+
+function updatePreviewFrame() {
+
+    const preview = $('preview');
+    const frame = $('render-frame');
+
+    if (!preview || !frame) return;
+
+    const bounds = preview.getBoundingClientRect();
+
+    if (!bounds.width || !bounds.height) return;
+
+    const outputRatio = CONFIG.width / CONFIG.height;
+    const previewRatio = bounds.width / bounds.height;
+
+    frame.style.aspectRatio = `${CONFIG.width} / ${CONFIG.height}`;
+    frame.style.left = '50%';
+    frame.style.top = '50%';
+    frame.style.transform = 'translate(-50%, -50%)';
+
+    if (outputRatio > previewRatio) {
+        frame.style.width = '100%';
+        frame.style.height = 'auto';
+    } else {
+        frame.style.width = 'auto';
+        frame.style.height = '100%';
+    }
 }
 
 // =====================================================
@@ -840,37 +870,73 @@ function startRenderLoop() {
 
 function updateOutputSettings() {
 
-    CONFIG.width = Math.max(
-        180,
-        Number($('video-width').value) || 720
+    const requestedWidth = Number($('video-width').value) || 720;
+    const requestedHeight = Number($('video-height').value) || 1280;
+
+    // Keep dimensions even for broad WebM encoder compatibility.
+    CONFIG.width = Math.min(
+        1920,
+        Math.max(180, Math.floor(requestedWidth / 2) * 2)
     );
 
-    CONFIG.height = Math.max(
-        320,
-        Number($('video-height').value) || 1280
+    CONFIG.height = Math.min(
+        1920,
+        Math.max(320, Math.floor(requestedHeight / 2) * 2)
     );
 
-    CONFIG.fps = Number($('video-fps').value) || 30;
+    CONFIG.fps = [24, 30].includes(Number($('video-fps').value))
+        ? Number($('video-fps').value)
+        : 30;
 
     CONFIG.duration = Math.min(
         120,
         Math.max(1, Number($('video-duration').value) || 30)
     );
 
-    FACTORY.three.resize(
-        CONFIG.width,
-        CONFIG.height
-    );
+    $('video-width').value = CONFIG.width;
+    $('video-height').value = CONFIG.height;
 
-    FACTORY.pixi.resize(
-        CONFIG.width,
-        CONFIG.height
-    );
+    FACTORY.three.resize(CONFIG.width, CONFIG.height);
+    FACTORY.pixi.resize(CONFIG.width, CONFIG.height);
 
     FACTORY.composite.width = CONFIG.width;
     FACTORY.composite.height = CONFIG.height;
 
+    // The master timeline was initially created for 30 seconds.
+    // Update its effective duration when the export duration changes.
+    if (FACTORY.timeline) {
+        const currentTime = FACTORY.timeline.time();
+        FACTORY.timeline.duration(CONFIG.duration);
+        FACTORY.timeline.time(Math.min(currentTime, CONFIG.duration));
+    }
+
+    const timelineControl = $('timeline-control');
+    timelineControl.max = String(CONFIG.duration);
+
+    updatePreviewFrame();
     refreshObjects();
+
+    $('export-status').textContent =
+        `Ready — ${CONFIG.width} × ${CONFIG.height} @ ${CONFIG.fps} FPS`;
+}
+
+function applyOutputPreset(preset) {
+
+    const presets = {
+        'portrait-preview': [720, 1280],
+        'portrait-hd': [1080, 1920],
+        'landscape': [1920, 1080],
+        'square': [1080, 1080]
+    };
+
+    const dimensions = presets[preset];
+
+    if (!dimensions) return;
+
+    $('video-width').value = dimensions[0];
+    $('video-height').value = dimensions[1];
+
+    updateOutputSettings();
 }
 
 function startExport() {
@@ -948,7 +1014,8 @@ function startExport() {
 
         link.href = url;
 
-        link.download = 'hybrid-production-base.webm';
+        link.download =
+            `hybrid-factory-${CONFIG.width}x${CONFIG.height}.webm`;
 
         link.click();
 
@@ -957,15 +1024,17 @@ function startExport() {
         stream.getTracks().forEach(track => track.stop());
 
         $('export-status').textContent =
-            'VIDEO EXPORT COMPLETED';
+            `VIDEO EXPORT COMPLETED — ${CONFIG.width} × ${CONFIG.height}`;
 
         $('stop-export').disabled = true;
+        $('export-video').disabled = false;
 
         FACTORY.recording = false;
     };
 
     FACTORY.recording = true;
 
+    $('export-video').disabled = true;
     $('stop-export').disabled = false;
 
     $('export-status').textContent =
@@ -1051,6 +1120,22 @@ function connectUI() {
 
     $('export-video').onclick = startExport;
 
+    $('video-preset').onchange = () => {
+        if ($('video-preset').value !== 'custom') {
+            applyOutputPreset($('video-preset').value);
+        }
+    };
+
+    ['video-width', 'video-height', 'video-fps', 'video-duration']
+        .forEach(id => {
+            $(id).onchange = () => {
+                if (id === 'video-width' || id === 'video-height') {
+                    $('video-preset').value = 'custom';
+                }
+                updateOutputSettings();
+            };
+        });
+
     $('stop-export').onclick = stopExport;
 
     $('new-scene').onclick = () => {
@@ -1072,7 +1157,7 @@ function connectUI() {
 
         resetTimeline();
 
-        status('NEW SCENE READY');
+        setStatus('NEW SCENE READY');
     };
 
     // Apply changed output settings before export.
@@ -1098,6 +1183,7 @@ async function initializeFactory() {
         FACTORY.particleTweens = [];
 
         createPreviewFrame();
+        window.addEventListener('resize', updatePreviewFrame);
 
         setStatus('INITIALIZING THREE.JS...');
 
