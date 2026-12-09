@@ -849,6 +849,38 @@ function renderComposition() {
         185
     );
 
+    // Timed story subtitle. Drawn directly into the compositor,
+    // so it appears in both the preview composition and exported video.
+    const caption = getStoryCaption(FACTORY.timeline.time());
+
+    context.shadowBlur = 0;
+    context.fillStyle = 'rgba(4, 12, 22, 0.72)';
+    context.fillRect(28, height - 190, width - 56, 112);
+
+    context.fillStyle = '#ffe7a0';
+    context.font = 'bold 23px Arial';
+    context.textAlign = 'center';
+
+    const words = caption.split(' ');
+    const lines = [];
+    let line = '';
+
+    for (const word of words) {
+        const candidate = line ? `${line} ${word}` : word;
+
+        if (context.measureText(candidate).width > width - 100 && line) {
+            lines.push(line);
+            line = word;
+        } else {
+            line = candidate;
+        }
+    }
+    if (line) lines.push(line);
+
+    lines.slice(0, 3).forEach((text, index) => {
+        context.fillText(text, width / 2, height - 145 + index * 31);
+    });
+
     context.restore();
 }
 
@@ -1173,7 +1205,323 @@ function setStatus(message) {
 }
 
 // =====================================================
-// 15. INITIALIZE PRODUCTION FACTORY
+// 15. PROCEDURAL STORY GENERATOR — THE LITTLE STAR
+// All characters, props and scenery are generated from Three.js geometry.
+// No PNGs, external models, textures or downloads are required.
+// =====================================================
+
+function createProceduralStory() {
+
+    const makeMaterial = (color, roughness = 0.7, emissive = 0x000000, intensity = 0) =>
+        new THREE.MeshStandardMaterial({
+            color,
+            roughness,
+            metalness: 0,
+            emissive,
+            emissiveIntensity: intensity
+        });
+
+    const makeBall = (parent, name, color, position, scale, materialOptions = {}) => {
+        const geometry = new THREE.SphereGeometry(1, 20, 14);
+        const material = new THREE.MeshStandardMaterial({
+            color,
+            roughness: 0.72,
+            ...materialOptions
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.name = name;
+        mesh.position.set(...position);
+        mesh.scale.set(...scale);
+        parent.add(mesh);
+        return mesh;
+    };
+
+    // FOX CHARACTER
+    const fox = new THREE.Group();
+    fox.name = 'Little Fox';
+
+    makeBall(fox, 'Fox body', 0xd96b2b, [0, 0, 0], [0.78, 0.52, 0.48]);
+    makeBall(fox, 'Fox chest', 0xf4c28b, [0.22, -0.22, 0.34], [0.42, 0.34, 0.2]);
+    makeBall(fox, 'Fox head', 0xe98236, [0.42, 0.48, 0.08], [0.53, 0.5, 0.43]);
+
+    const earMaterial = makeMaterial(0xe98236);
+    const innerEarMaterial = makeMaterial(0x5b2930);
+
+    [-1, 1].forEach((side) => {
+        const ear = new THREE.Mesh(
+            new THREE.ConeGeometry(0.19, 0.48, 5),
+            earMaterial
+        );
+        ear.position.set(0.42 + side * 0.29, 0.91, 0.04);
+        ear.rotation.z = side * -0.18;
+        fox.add(ear);
+
+        const inner = new THREE.Mesh(
+            new THREE.ConeGeometry(0.105, 0.29, 5),
+            innerEarMaterial
+        );
+        inner.position.set(0.42 + side * 0.29, 0.91, 0.205);
+        inner.rotation.z = side * -0.18;
+        fox.add(inner);
+    });
+
+    makeBall(fox, 'Fox muzzle', 0xffe2bd, [0.73, 0.29, 0.43], [0.3, 0.2, 0.22]);
+    makeBall(fox, 'Fox nose', 0x2a1b22, [0.94, 0.34, 0.59], [0.075, 0.06, 0.055]);
+
+    [-1, 1].forEach((side) => {
+        makeBall(fox, 'Fox eye', 0x17131a, [0.42 + side * 0.19, 0.54, 0.46], [0.045, 0.065, 0.035]);
+        makeBall(fox, 'Eye sparkle', 0xffffff, [0.435 + side * 0.19, 0.565, 0.493], [0.014, 0.018, 0.012]);
+    });
+
+    const tail = makeBall(fox, 'Fox fluffy tail', 0xe98236, [-0.83, 0.18, -0.12], [0.62, 0.27, 0.3]);
+    tail.rotation.z = -0.48;
+    const tailTip = makeBall(fox, 'Fox tail tip', 0xffe2bd, [-1.22, 0.39, -0.08], [0.24, 0.19, 0.22]);
+
+    [-0.35, 0.35].forEach((x) => {
+        makeBall(fox, 'Fox paw', 0xf4c28b, [x, -0.48, 0.18], [0.2, 0.13, 0.22]);
+    });
+
+    fox.position.set(-2.25, -1.25, 0.1);
+    fox.scale.setScalar(0.82);
+    const foxItem = registerObject('Little Fox — procedural character', 'STORY CHARACTER', fox);
+
+    // FIREFLY CHARACTER
+    const firefly = new THREE.Group();
+    firefly.name = 'Firefly';
+
+    const glowMaterial = new THREE.MeshBasicMaterial({
+        color: 0xffef83
+    });
+    const glow = new THREE.Mesh(
+        new THREE.SphereGeometry(0.19, 18, 14),
+        glowMaterial
+    );
+    firefly.add(glow);
+
+    makeBall(firefly, 'Firefly head', 0x4a5b62, [0, 0.22, 0], [0.16, 0.16, 0.16]);
+    makeBall(firefly, 'Firefly eye left', 0x101820, [-0.07, 0.24, 0.13], [0.025, 0.035, 0.02]);
+    makeBall(firefly, 'Firefly eye right', 0x101820, [0.07, 0.24, 0.13], [0.025, 0.035, 0.02]);
+
+    const wingMaterial = new THREE.MeshBasicMaterial({
+        color: 0xb9edff,
+        transparent: true,
+        opacity: 0.72,
+        side: THREE.DoubleSide
+    });
+
+    [-1, 1].forEach((side) => {
+        const wing = new THREE.Mesh(
+            new THREE.SphereGeometry(0.2, 14, 10),
+            wingMaterial
+        );
+        wing.position.set(side * 0.2, 0.12, -0.02);
+        wing.scale.set(1.2, 0.42, 0.08);
+        wing.rotation.z = side * 0.35;
+        firefly.add(wing);
+    });
+
+    const fireflyLight = new THREE.PointLight(0xffd96b, 2.2, 5);
+    fireflyLight.position.set(0, 0, 0.3);
+    firefly.add(fireflyLight);
+
+    firefly.position.set(2.3, -0.15, 0.55);
+    const fireflyItem = registerObject('Firefly — procedural character', 'STORY CHARACTER', firefly);
+
+    // THE STAR — ShapeGeometry is generated mathematically.
+    const starShape = new THREE.Shape();
+    const outerRadius = 0.62;
+    const innerRadius = 0.27;
+
+    for (let i = 0; i < 10; i++) {
+        const radius = i % 2 === 0 ? outerRadius : innerRadius;
+        const angle = -Math.PI / 2 + i * Math.PI / 5;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+
+        if (i === 0) starShape.moveTo(x, y);
+        else starShape.lineTo(x, y);
+    }
+    starShape.closePath();
+
+    const starGeometry = new THREE.ExtrudeGeometry(starShape, {
+        depth: 0.12,
+        bevelEnabled: true,
+        bevelSegments: 2,
+        steps: 1,
+        bevelSize: 0.035,
+        bevelThickness: 0.035
+    });
+    starGeometry.center();
+
+    const starMaterial = new THREE.MeshStandardMaterial({
+        color: 0xffd65c,
+        emissive: 0xffb51b,
+        emissiveIntensity: 0.12,
+        roughness: 0.3,
+        metalness: 0.08
+    });
+
+    const star = new THREE.Group();
+    star.name = 'Little Star';
+    const starMesh = new THREE.Mesh(starGeometry, starMaterial);
+    star.add(starMesh);
+
+    const starLight = new THREE.PointLight(0xffd45a, 0.25, 7);
+    starLight.position.set(0, 0, 0.6);
+    star.add(starLight);
+
+    star.position.set(0.25, 2.15, 0.1);
+    star.scale.setScalar(0.08);
+    const starItem = registerObject('Little Star — procedural prop', 'STORY PROP', star);
+
+    // PROCEDURAL NIGHT MEADOW
+    const meadow = new THREE.Group();
+    meadow.name = 'Night Meadow';
+
+    const hill = makeBall(
+        meadow,
+        'Meadow hill',
+        0x183c43,
+        [0, -2.55, -0.8],
+        [5.5, 0.68, 1.2]
+    );
+
+    const grassMaterial = makeMaterial(0x39745a);
+    for (let i = 0; i < 13; i++) {
+        const x = -3.4 + i * 0.56;
+        const grass = new THREE.Mesh(
+            new THREE.ConeGeometry(0.075, 0.38 + (i % 3) * 0.08, 5),
+            grassMaterial
+        );
+        grass.position.set(x, -2.05 + (i % 2) * 0.08, -0.2);
+        grass.rotation.z = (i % 2 ? 1 : -1) * 0.18;
+        meadow.add(grass);
+    }
+
+    registerObject('Moonlit meadow — procedural scenery', 'STORY ENVIRONMENT', meadow);
+
+    // SMALL STARS IN THE SKY
+    const sky = new THREE.Group();
+    sky.name = 'Sky sparkles';
+    for (let i = 0; i < 24; i++) {
+        const dot = new THREE.Mesh(
+            new THREE.SphereGeometry(0.018 + (i % 3) * 0.009, 8, 6),
+            new THREE.MeshBasicMaterial({ color: i % 4 === 0 ? 0xffd978 : 0xb7d9f7 })
+        );
+        dot.position.set(
+            -2.0 + ((i * 37) % 400) / 100,
+            0.65 + ((i * 19) % 280) / 100,
+            -0.35
+        );
+        sky.add(dot);
+    }
+    registerObject('Sky sparkles — procedural scenery', 'STORY ENVIRONMENT', sky);
+
+    // STORY ANIMATION — 30 seconds, six connected beats.
+    FACTORY.timeline.to(fox.position, {
+        x: -0.72,
+        duration: 5,
+        ease: 'power2.out'
+    }, 0);
+
+    FACTORY.timeline.to(fox.rotation, {
+        z: 0.055,
+        duration: 1.2,
+        yoyo: true,
+        repeat: 1,
+        ease: 'sine.inOut'
+    }, 5);
+
+    FACTORY.timeline.to(firefly.position, {
+        x: 0.95,
+        y: 0.35,
+        duration: 5,
+        ease: 'power1.inOut'
+    }, 6);
+
+    FACTORY.timeline.to(firefly.position, {
+        x: 0.45,
+        y: 0.05,
+        duration: 3,
+        ease: 'sine.inOut'
+    }, 12);
+
+    FACTORY.timeline.to(fox.position, {
+        y: -1.08,
+        duration: 1.5,
+        yoyo: true,
+        repeat: 1,
+        ease: 'sine.inOut'
+    }, 13);
+
+    FACTORY.timeline.to(star.scale, {
+        x: 1,
+        y: 1,
+        z: 1,
+        duration: 3.5,
+        ease: 'back.out(1.7)'
+    }, 17);
+
+    FACTORY.timeline.to(starMaterial, {
+        emissiveIntensity: 1.8,
+        duration: 3,
+        ease: 'sine.inOut'
+    }, 17);
+
+    FACTORY.timeline.to(starLight, {
+        intensity: 2.8,
+        duration: 3,
+        ease: 'sine.inOut'
+    }, 17);
+
+    FACTORY.timeline.to(firefly.scale, {
+        x: 1.25,
+        y: 1.25,
+        z: 1.25,
+        duration: 0.8,
+        yoyo: true,
+        repeat: 5,
+        ease: 'sine.inOut'
+    }, 18);
+
+    FACTORY.timeline.to(fox.rotation, {
+        z: -0.06,
+        duration: 1.2,
+        yoyo: true,
+        repeat: 1,
+        ease: 'sine.inOut'
+    }, 22);
+
+    FACTORY.timeline.to(fox.position, {
+        x: -0.95,
+        duration: 3,
+        ease: 'sine.inOut'
+    }, 24);
+
+    $('title-text').textContent = 'THE LITTLE STAR';
+    $('subtitle-text').textContent = 'A FOX, A FIREFLY & A WISH';
+
+    setStatus('PROCEDURAL STORY CREATED — NO EXTERNAL ASSETS');
+
+    return {
+        fox: foxItem,
+        firefly: fireflyItem,
+        star: starItem
+    };
+}
+
+function getStoryCaption(time) {
+
+    if (time < 5) return 'One quiet night, a little fox found a star that had lost its light.';
+    if (time < 11) return 'A tiny firefly appeared, carrying a warm golden glow.';
+    if (time < 17) return 'Together, they travelled through the moonlit meadow.';
+    if (time < 22) return 'The firefly shared its light, and the little star began to shine.';
+    if (time < 27) return 'The sky grew brighter. The fox knew the star was never alone.';
+    return 'And from that night on, three little lights watched over the world.';
+}
+
+// =====================================================
+// 16. INITIALIZE PRODUCTION FACTORY
 // =====================================================
 
 async function initializeFactory() {
@@ -1199,11 +1547,9 @@ async function initializeFactory() {
 
         connectUI();
 
-        // Initial scene
-
-        addSphere();
-
-        addDemoStack();
+        // Build the complete story from procedural Three.js geometry.
+        // No user-supplied PNGs, models or textures are required.
+        createProceduralStory();
 
         // Pause particle movement initially
 

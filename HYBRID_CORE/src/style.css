@@ -121,6 +121,18 @@ h3 {
     gap: 5px;
 }
 
+.procedural-note {
+    margin-top: 8px;
+    padding: 10px;
+    border: 1px solid #31516b;
+    border-radius: 5px;
+    background: #142b3a;
+    color: #9fd8d2;
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+}
+
 .object-item {
     padding: 9px;
     font-size: 10px;
