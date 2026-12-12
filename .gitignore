@@ -15,3 +15,5 @@ node_modules/
 dist/
 build/
 "@ | Out-File -FilePath ".gitignore" -Encoding utf8
+# Rendered videos and exports
+renders/
