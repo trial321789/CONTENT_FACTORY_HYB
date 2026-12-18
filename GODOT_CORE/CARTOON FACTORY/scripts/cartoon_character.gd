@@ -24,7 +24,7 @@ const EXPRESSIONS := {
 	"neutral": { "mouth": "flat", "brow": 0.0, "lift": 0.0, "eye": 1.0 },
 	"happy": { "mouth": "smile", "brow": -0.1, "lift": 0.02, "eye": 0.95 },
 	"excited": { "mouth": "grin", "brow": -0.15, "lift": 0.06, "eye": 1.15 },
-	"shocked": { "mouth": "o", "brow": 0.0, "lift": 0.09, "eye": 1.35 },
+	"shocked": { "mouth": "o", "brow": 0.0, "lift": 0.09, "eye": 1.15 },
 	"angry": { "mouth": "frown", "brow": -0.5, "lift": -0.02, "eye": 1.0 },
 	"sad": { "mouth": "frown", "brow": 0.35, "lift": -0.03, "eye": 1.0 },
 	"confused": { "mouth": "flat", "brow": 0.3, "lift": 0.02, "eye": 1.05 }
@@ -177,11 +177,11 @@ func _build() -> void:
 	hat_band.material_override = Gfx.standard(Color(0.85, 0.7, 0.2), 0.5)
 	_head.add_child(hat_band)
 
-	# Eyes (dark socket creates the cartoon outline around the white).
+	# Eyes (thin dark rim defines the eye against the white head).
 	for side in [-1, 1]:
-		_sphere(_head, _face_ink, Vector3(side * 0.16, 0.42, 0.415), Vector3(0.147, 0.172, 0.075))
-		var eye := _sphere(_head, _eye_white, Vector3(side * 0.16, 0.42, 0.435), Vector3(0.13, 0.155, 0.08))
-		var pupil := _sphere(_head, _face_ink, Vector3(side * 0.16, 0.41, 0.5), Vector3(0.058, 0.068, 0.035))
+		_sphere(_head, _face_ink, Vector3(side * 0.16, 0.42, 0.432), Vector3(0.136, 0.161, 0.07))
+		var eye := _sphere(_head, _eye_white, Vector3(side * 0.16, 0.42, 0.446), Vector3(0.13, 0.155, 0.08))
+		var pupil := _sphere(_head, _face_ink, Vector3(side * 0.16, 0.41, 0.508), Vector3(0.06, 0.072, 0.035))
 		_eyes.append({ "eye": eye, "pupil": pupil })
 
 	# Brows.
@@ -287,29 +287,37 @@ func update(time: float, delta: float) -> void:
 	var bob := absf(sin(_walk_phase)) * 0.05 * walk
 
 	_hips.position.y = 0.78 + bob + state.bounce * absf(sin(time * 5.0)) * 0.05
-	_hips.rotation.z = sin(_walk_phase) * 0.04 * walk
-	_hips.rotation.x = sin(time * 2.0) * 0.01
+	_hips.rotation.z = sin(_walk_phase) * 0.03 * walk
+	_hips.rotation.y = sin(_walk_phase) * 0.05 * walk
+	_hips.rotation.x = 0.05 * walk + sin(time * 2.0) * 0.01
 
-	_head.rotation.x = -state.look_y * 0.3
-	_head.rotation.y = state.look_x
-	_head.rotation.z = sin(time * 1.8) * 0.015
+	_head.rotation.x = -state.look_y * 0.3 - _hips.rotation.x * 0.6
+	_head.rotation.y = state.look_x - _hips.rotation.y * 0.6
+	_head.rotation.z = sin(time * 1.8) * 0.015 - _hips.rotation.z * 0.5
 
-	# Legs (negative X rotation swings the leg forward, toward +Z).
-	_leg_l.rotation.x = -sin(_walk_phase) * 0.55 * walk
-	_leg_r.rotation.x = -sin(_walk_phase + PI) * 0.55 * walk
-	_leg_l_shin.rotation.x = maxf(0.0, sin(_walk_phase)) * 0.7 * walk
-	_leg_r_shin.rotation.x = maxf(0.0, sin(_walk_phase + PI)) * 0.7 * walk
+	# Legs: thigh swings, knee bends while the leg travels, foot plants.
+	var stride := 0.62 * walk
+	var swing_l := sin(_walk_phase)
+	var swing_r := sin(_walk_phase + PI)
 
-	# Arms.
+	_leg_l.rotation.x = -swing_l * stride
+	_leg_r.rotation.x = -swing_r * stride
+
+	_leg_l_shin.rotation.x = maxf(0.0, -swing_l) * 0.85 * walk + 0.04
+	_leg_r_shin.rotation.x = maxf(0.0, -swing_r) * 0.85 * walk + 0.04
+
+	# Arms (counter-swing to the legs, with a soft elbow bend).
 	var swing := sin(_walk_phase) * 0.45 * walk
 
 	_arm_l.rotation.x = swing
 	_arm_l.rotation.z = -0.14 - state.reach * 1.9
 	_arm_l_fore.rotation.z = -state.reach * 0.35
+	_arm_l_fore.rotation.x = -0.1 - maxf(0.0, -sin(_walk_phase)) * 0.25 * walk
 
 	_arm_r.rotation.x = -swing - state.hammer_swing * 1.0
 	_arm_r.rotation.z = 0.14 + state.hammer_raise * 2.0 - state.hammer_swing * 1.5
 	_arm_r_fore.rotation.z = -state.hammer_raise * 0.45 + state.hammer_swing * 0.3
+	_arm_r_fore.rotation.x = -0.1 - maxf(0.0, sin(_walk_phase)) * 0.25 * walk
 
 	# Wave: reuse the right arm when no hammer is involved.
 	if state.wave > 0.0:
@@ -329,3 +337,20 @@ func update(time: float, delta: float) -> void:
 		pupil.scale = Vector3(0.058, 0.068 * eye_open, 0.035)
 		pupil.position.x = eye.position.x + state.look_x * 0.03
 		pupil.position.y = 0.41 + state.look_y * 0.02
+
+func look_at_world(target: Vector3) -> void:
+	# Aim the head at a world-space point so the character
+	# always focuses on the object it is acting on.
+	var local := target - position
+	var yaw := rotation.y
+
+	var lx := local.x * cos(yaw) - local.z * sin(yaw)
+	var lz := local.x * sin(yaw) + local.z * cos(yaw)
+	var ly := local.y - 1.9
+
+	var target_yaw := atan2(lx, lz)
+	var distance := Vector2(lx, lz).length()
+	var target_pitch := atan2(ly, maxf(0.1, distance))
+
+	state.look_x = clampf(target_yaw, -0.95, 0.95)
+	state.look_y = clampf(target_pitch, -0.6, 0.8)

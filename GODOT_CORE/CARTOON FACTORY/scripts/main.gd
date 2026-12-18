@@ -143,33 +143,94 @@ func _setup_lights() -> void:
 	add_child(bounce)
 
 func _setup_shots() -> void:
-	director.shot(0, 5,
-		Vector3(2.2, 2.0, 6.6), Vector3(1.6, 1.7, 5.6),
-		Vector3(0.6, 1.1, 0.2), Vector3(0.5, 1.05, 0.2))
+	# Fast-paced cut list. A shot that starts away from the previous
+	# shot's end position is a hard cut.
 
-	director.shot(5, 9,
-		Vector3(1.6, 1.7, 5.6), Vector3(0.8, 1.5, 4.0),
-		Vector3(0.5, 1.05, 0.2), Vector3(0.2, 1.15, 0.5))
+	# 01 - establishing wide.
+	director.shot(0.0, 2.2,
+		Vector3(2.4, 2.1, 6.8), Vector3(2.15, 2.0, 6.4),
+		Vector3(0.7, 1.1, 0.1), Vector3(0.65, 1.1, 0.1))
 
-	director.shot(9, 14,
-		Vector3(0.8, 1.5, 4.0), Vector3(1.5, 1.3, 3.4),
-		Vector3(0.2, 1.15, 0.5), Vector3(0.8, 1.1, 0.2))
+	# 02 - CUT: tracking Miko walking in.
+	director.shot(2.2, 4.4,
+		Vector3(0.6, 1.6, 4.6), Vector3(0.3, 1.5, 4.2),
+		Vector3(0.0, 1.1, 0.5), Vector3(0.0, 1.15, 0.5))
 
-	director.shot(14, 17.6,
-		Vector3(1.5, 1.3, 3.4), Vector3(1.45, 1.35, 3.2),
-		Vector3(0.8, 1.1, 0.2), Vector3(0.6, 1.15, 0.25))
+	# 03 - CUT: close on Miko, slow zoom.
+	director.shot(4.4, 6.6,
+		Vector3(0.9, 1.7, 3.0), Vector3(0.8, 1.65, 2.8),
+		Vector3(0.35, 1.55, 0.7), Vector3(0.35, 1.55, 0.7),
+		50.0, 42.0)
 
-	director.shot(17.6, 21,
-		Vector3(1.45, 1.35, 3.2), Vector3(1.1, 1.5, 2.6),
-		Vector3(0.6, 1.15, 0.25), Vector3(0.35, 1.35, 0.4))
+	# 04 - CUT: two-shot Miko + piggy.
+	director.shot(6.6, 8.6,
+		Vector3(1.4, 1.5, 3.6), Vector3(1.3, 1.45, 3.4),
+		Vector3(0.5, 1.2, 0.3), Vector3(0.55, 1.2, 0.3))
 
-	director.shot(21, 25,
-		Vector3(1.1, 1.5, 2.6), Vector3(1.3, 1.7, 3.6),
-		Vector3(0.35, 1.35, 0.4), Vector3(0.7, 1.3, 0.2))
+	# 05 - CUT: piggy confused, zoom in.
+	director.shot(8.6, 10.8,
+		Vector3(2.0, 1.5, 2.4), Vector3(1.9, 1.45, 2.2),
+		Vector3(1.15, 1.25, 0.3), Vector3(1.15, 1.25, 0.3),
+		50.0, 44.0)
 
-	director.shot(25, 30,
-		Vector3(1.3, 1.7, 3.6), Vector3(0.3, 2.0, 6.0),
-		Vector3(0.7, 1.3, 0.2), Vector3(0.5, 1.0, 0.0))
+	# 06 - CUT: Miko raising the hammer.
+	director.shot(10.8, 12.6,
+		Vector3(1.2, 1.5, 3.0), Vector3(1.1, 1.45, 2.8),
+		Vector3(0.4, 1.4, 0.6), Vector3(0.4, 1.4, 0.6))
+
+	# 07 - CUT: hammer insert, punch out.
+	director.shot(12.6, 14.4,
+		Vector3(0.9, 1.9, 2.6), Vector3(0.85, 1.85, 2.5),
+		Vector3(0.35, 1.85, 0.55), Vector3(0.35, 1.85, 0.55),
+		44.0, 50.0)
+
+	# 08 - CUT: nervous piggy.
+	director.shot(14.4, 16.2,
+		Vector3(1.9, 1.4, 2.2), Vector3(1.8, 1.38, 2.15),
+		Vector3(1.1, 1.3, 0.3), Vector3(1.1, 1.3, 0.3))
+
+	# 09 - CUT: Miko mischief.
+	director.shot(16.2, 17.0,
+		Vector3(1.0, 1.55, 2.6), Vector3(0.98, 1.55, 2.55),
+		Vector3(0.4, 1.55, 0.55), Vector3(0.4, 1.55, 0.55))
+
+	# 10 - CUT: WIDE impact with crash zoom.
+	director.shot(17.0, 18.0,
+		Vector3(2.2, 1.6, 4.4), Vector3(2.1, 1.55, 4.3),
+		Vector3(0.6, 1.1, 0.2), Vector3(0.6, 1.1, 0.2),
+		55.0, 45.0)
+
+	# 11 - CUT: extreme close on the shocked face.
+	director.shot(18.0, 19.6,
+		Vector3(0.8, 1.65, 2.2), Vector3(0.78, 1.65, 2.15),
+		Vector3(0.3, 1.7, 0.55), Vector3(0.3, 1.7, 0.55))
+
+	# 12 - CUT: piggy laughing.
+	director.shot(19.6, 21.4,
+		Vector3(1.9, 1.5, 2.3), Vector3(1.85, 1.48, 2.25),
+		Vector3(1.15, 1.35, 0.3), Vector3(1.15, 1.35, 0.3))
+
+	# 13 - CUT: Miko confused, slow zoom.
+	director.shot(21.4, 23.4,
+		Vector3(1.0, 1.5, 2.7), Vector3(0.95, 1.48, 2.6),
+		Vector3(0.35, 1.45, 0.6), Vector3(0.35, 1.45, 0.6),
+		50.0, 46.0)
+
+	# 14 - CUT: the coin flight.
+	director.shot(23.4, 25.2,
+		Vector3(1.4, 1.8, 3.0), Vector3(1.35, 1.75, 2.9),
+		Vector3(0.4, 1.6, 0.4), Vector3(0.4, 1.6, 0.4))
+
+	# 15 - CUT: happy two-shot.
+	director.shot(25.2, 27.4,
+		Vector3(1.5, 1.5, 3.6), Vector3(1.4, 1.45, 3.4),
+		Vector3(0.6, 1.2, 0.2), Vector3(0.6, 1.2, 0.2))
+
+	# 16 - CUT: end card pull-back.
+	director.shot(27.4, 30.0,
+		Vector3(1.0, 1.8, 4.6), Vector3(0.4, 2.2, 6.6),
+		Vector3(0.5, 1.1, 0.0), Vector3(0.5, 1.0, 0.0),
+		50.0, 48.0)
 
 func _setup_ui() -> void:
 	var layer := CanvasLayer.new()
@@ -241,8 +302,12 @@ func _kf(t: float, keys: Array) -> float:
 func _update_story() -> void:
 	# ---------- Miko ----------
 
-	# Face the walking direction, then turn to the camera to wave.
-	miko.rotation.y = _kf(time, [[0, PI / 2], [4.6, PI / 2], [5.1, 0.0]])
+	# Face the walking direction; angle toward the piggy for the action.
+	miko.rotation.y = _kf(time, [
+		[0, PI / 2], [4.6, PI / 2], [5.2, 0.0],
+		[9.0, 0.0], [10.0, 0.35], [18.6, 0.35],
+		[19.4, 0.1], [30, 0.1]
+	])
 
 	miko.position.x = _kf(time, [[0, -1.6], [4.6, 0.1], [9.5, 0.1], [12.0, 0.28]])
 	miko.position.z = _kf(time, [[0, 0.7], [4.6, 0.75], [9.5, 0.75], [12.0, 0.55]])
@@ -253,16 +318,6 @@ func _update_story() -> void:
 	])
 
 	miko.state.wave = _kf(time, [[5.2, 0], [5.6, 1], [7.0, 1], [7.4, 0]])
-
-	miko.state.look_x = _kf(time, [
-		[7.6, 0], [8.2, 0.7], [17.5, 0.7], [18.5, 0.55],
-		[21, 0.55], [22, 0.25], [23, 0.25]
-	])
-
-	miko.state.look_y = _kf(time, [
-		[14.5, 0], [15, 0.15], [17, 0.15], [17.4, 0],
-		[19.5, 0], [20, 0.3], [22, 0.3], [23, 0]
-	])
 
 	miko.state.hammer_raise = _kf(time, [
 		[10.5, 0], [12.5, 1], [16.4, 1], [16.8, 0.9]
@@ -319,6 +374,25 @@ func _update_story() -> void:
 		Vector3(0, sin(coin_t * PI) * 1.1, 0)
 	)
 	coin.rotation.y = time * 6.0
+
+	# ---------- Eyeline ----------
+	# The character always focuses on the action, never the camera
+	# (except when he is deliberately greeting the viewer).
+
+	var look_target: Vector3
+
+	if time < 4.8:
+		look_target = miko.position + Vector3(2.5, 1.2, -1.0)
+	elif time < 7.2:
+		look_target = camera.position
+	elif time < 23.2:
+		look_target = piggy.position + Vector3(0, 0.45, 0)
+	elif time < 26.2:
+		look_target = coin.position
+	else:
+		look_target = camera.position
+
+	miko.look_at_world(look_target)
 
 func _update_ui() -> void:
 	for key in _labels:
